@@ -45,20 +45,8 @@ public class ManoBalatro {
      * 
      * @return El puntaje como (suma de cartas) * (suma de jokers)
      */
-    public NumeroGrande calcularPuntaje() {
-        NumeroGrande sumaCartas = new NumeroGrande("0");
-        for (int i = 0; i < cantCartas; i++) {
-            sumaCartas = sumaCartas.sumar(new NumeroGrande(String.valueOf(cartas[i].getValor())));
-        }
 
-        NumeroGrande sumaJokers = new NumeroGrande("0");
-        for (int i = 0; i < cantJokers; i++) {
-            sumaJokers = sumaJokers.sumar(new NumeroGrande(String.valueOf(jokers[i].getValor())));
-        }
-
-        return sumaCartas.multiplicar(sumaJokers);
-    }
-
+    
     /**
      * Obtiene las cartas
      * 
