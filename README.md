@@ -7,14 +7,15 @@
 
 ## Integrantes:
 
-1. APELLIDO, NOMBRE - PADRÓN (Delegado)
-2. APELLIDO, NOMBRE - PADRÓN
-3. APELLIDO, NOMBRE - PADRÓN
-4. APELLIDO, NOMBRE - PADRÓN
+TechTitans
+Delegado: Maximiliano, Vallejo - 112824
+Integrante 2: Matías, Tkaczyk - 111517
+Integrante 3: Daiana Micaela, Aldrey - 110624
+Integrante 4: Valentina Sol, Arroyo - 112294
 
 ## Entregables:
 
-1. [Informe de complejidad algorítmica](https://www.enlaceaca.com/)
+1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1NRUE5VRpuGMA6NUn9Xsm6DdRm7qiaRsgAzdTbZvbqXU/edit?tab=t.0)
 2. [Video de demostración del programa](https://www.enlaceaca.com/)
 
 ## Proyecto
