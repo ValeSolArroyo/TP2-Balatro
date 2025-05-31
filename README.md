@@ -7,11 +7,12 @@
 
 ## Integrantes:
 
-TechTitans
-Delegado: Maximiliano, Vallejo - 112824
-Integrante 2: Matías, Tkaczyk - 111517
-Integrante 3: Daiana Micaela, Aldrey - 110624
-Integrante 4: Valentina Sol, Arroyo - 112294
+**TechTitans**
+
+- Delegado: Maximiliano Vallejo - 112824  
+- Integrante 2: Matías Tkaczyk - 111517  
+- Integrante 3: Daiana Micaela Aldrey - 110624  
+- Integrante 4: Valentina Sol Arroyo - 112294
 
 ## Entregables:
 
