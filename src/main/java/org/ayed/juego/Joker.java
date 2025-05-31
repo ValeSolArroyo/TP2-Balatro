@@ -52,6 +52,6 @@ public class Joker {
      * @return el puntaje que tiene el Joker.
      */
     public int obtenerPuntajeJoker() {
-    	return 50;
+    	return 75;
     }
 }

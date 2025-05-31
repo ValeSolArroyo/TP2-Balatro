@@ -55,15 +55,15 @@ public class Carta {
     public int obtenerPuntajeCarta() {
         switch (valor) {
             case 1:  // As
-                return 35;
+                return 45;
             case 11: // Jota
-                return 22;
+                return 32;
             case 12: // Reina
-                return 24;
+                return 34;
             case 13: // Rey
-                return 26;
+                return 36;
             default: // 2 al 10
-                return valor * 2;
+                return valor * 3;
         }
     }
 }
