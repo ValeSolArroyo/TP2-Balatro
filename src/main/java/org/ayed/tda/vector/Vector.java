@@ -10,7 +10,9 @@ public class Vector<T> {
      */
     @SuppressWarnings("unchecked")
     public Vector() {
-        // Implementar.
+        tamanioFisico = 0;
+        tamanioLogico = 0;
+        datos = (T[]) new Object[this.tamanioFisico];
     }
 
     /**
@@ -22,7 +24,14 @@ public class Vector<T> {
      */
     @SuppressWarnings("unchecked")
     public Vector(Vector<T> vector) {
-        // Implementar.
+        if (vector == null) {
+            throw new ExcepcionVector("El vector a copiar esta vacio");
+        }
+
+        this.tamanioFisico = vector.tamanioFisico;
+        this.tamanioLogico = vector.tamanioLogico;
+        this.datos = (T[]) new Object[tamanioFisico];
+        System.arraycopy(vector.datos, 0, this.datos, 0, tamanioFisico);
     }
 
     /**
@@ -31,7 +40,21 @@ public class Vector<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        // Implementar.
+        if (tamanioFisico != 0) {
+
+            if (tamanioLogico < tamanioFisico) {
+                datos[tamanioLogico] = dato;
+                tamanioLogico = tamanioLogico + 1;
+            }
+            else {
+                redimensionar(tamanioFisico * 2);
+                agregar(dato);
+            }
+        }
+        else {
+            redimensionar(tamanioFisico + 1);
+            agregar(dato);
+        }
     }
 
     /**
@@ -53,7 +76,26 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice > tamanioLogico) {
+            throw new ExcepcionVector("El indice pasado (" + indice +") no es valido");
+        }
+
+        if (tamanioLogico == tamanioFisico) {
+
+            if (tamanioFisico == 0) { // Si el MF es 0 entonces redimensiono con factor de 1
+                redimensionar(tamanioFisico + 1);
+            }
+            else { // Si el MF es 0 entonces redimensiono con factor de 2
+                redimensionar(tamanioFisico * 2);
+            }
+        }
+
+        for (int contador = tamanioLogico; contador > indice; contador--) {
+            datos[contador] = datos[contador - 1];
+        }
+
+        datos[indice] = dato;
+        tamanioLogico = tamanioLogico + 1;
     }
 
     /**
@@ -63,8 +105,18 @@ public class Vector<T> {
      * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0){
+            throw new ExcepcionVector("El vector esta vacio");
+        }
+
+        T elementoBorrado = datos[tamanioLogico - 1];
+        tamanioLogico = tamanioLogico - 1;
+
+        if (tamanioLogico <= tamanioFisico / 2){
+            redimensionar(tamanioFisico / 2);
+        }
+
+        return elementoBorrado;
     }
 
     /**
@@ -87,8 +139,43 @@ public class Vector<T> {
      *                         o si el índice no es válido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0){
+            throw new ExcepcionVector("El vector esta vacio");
+        }
+
+        if (indice < 0 || indice >= tamanioLogico){
+            throw new ExcepcionVector("El indice pasado (" + indice + ") no es valido");
+        }
+
+        T elementoBorrado = datos[indice];
+
+        for (int contador = indice; contador < tamanioLogico - 1; contador++){
+            datos[contador] = datos[contador + 1];
+        }
+
+        tamanioLogico = tamanioLogico - 1;
+
+        if (tamanioLogico <= tamanioFisico / 2){
+            redimensionar(tamanioFisico / 2);
+        }
+        return elementoBorrado;
+    }
+
+    /**
+     * Redimensiona la capacidad del vector.
+     *
+     * @param nuevoTamanioFisico    Nuevo tamanio fisico del vector
+     */
+    @SuppressWarnings("unchecked")
+    private void redimensionar(int nuevoTamanioFisico){
+
+        //System.out.println("Redimensionando a " + nuevoTamanioFisico); No voy a mostrar mas el como redimensiona
+
+        T[] nuevoVector = (T[]) new Object[nuevoTamanioFisico];
+        System.arraycopy(datos, 0, nuevoVector, 0, Math.min(tamanioFisico, nuevoTamanioFisico));
+
+        datos = nuevoVector;
+        tamanioFisico = nuevoTamanioFisico;
     }
 
     /**
@@ -101,8 +188,10 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= tamanioLogico){
+            throw new ExcepcionVector("El indice pasado no es valido");
+        }
+        return datos[indice];
     }
 
     /**
@@ -115,7 +204,10 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("El indice pasado (" + indice + ") no es valido");
+        }
+        datos[indice] = dato;
     }
 
     /**
@@ -124,8 +216,7 @@ public class Vector<T> {
      * @return el tamaño del vector.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return tamanioLogico;
     }
 
     /**
@@ -137,8 +228,7 @@ public class Vector<T> {
      * @return el tamaño máximo del vector.
      */
     public int tamanioMaximo() {
-        // Implementar.
-        return 0;
+        return tamanioFisico;
     }
 
     /**
@@ -147,7 +237,22 @@ public class Vector<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        boolean esVacio = false;
+        if (tamanioLogico == 0){
+            esVacio = true;
+        }
+        return esVacio;
+    }
+
+    public void mostrar() { // Permite mostrar el vector con formato vector (es algo estetico)
+        int contador;
+
+        System.out.print("[");
+        for (contador = 0; contador < tamanioLogico; contador++) {
+            System.out.print(datos[contador]);
+            if (contador < tamanioLogico - 1)
+                System.out.print(", ");
+        }
+        System.out.println("]");
     }
 }

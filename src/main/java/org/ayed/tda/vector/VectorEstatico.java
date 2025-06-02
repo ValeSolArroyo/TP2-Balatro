@@ -14,7 +14,13 @@ public class VectorEstatico<T> {
      */
     @SuppressWarnings("unchecked")
     public VectorEstatico(int tamanio) {
-        // Implementar.
+        if (tamanio < 0){
+            throw new ExcepcionVector("El tamanio fisico no puede ser negativo");
+        }
+
+        tamanioLogico = 0;
+        tamanioFisico = tamanio;
+        datos = (T[]) new Object[tamanio];
     }
 
     /**
@@ -26,7 +32,13 @@ public class VectorEstatico<T> {
      */
     @SuppressWarnings("unchecked")
     public VectorEstatico(VectorEstatico<T> vectorEstatico) {
-        // Implementar.
+        if (vectorEstatico == null){
+            throw new ExcepcionVector("El vector no puede ser nulo");
+        }
+        this.tamanioFisico = vectorEstatico.tamanioMaximo();
+        this.tamanioLogico = vectorEstatico.tamanio();
+        this.datos = (T[]) new Object[tamanioFisico];
+        System.arraycopy(vectorEstatico.datos, 0, datos, 0, tamanioFisico);
     }
 
     /**
@@ -36,7 +48,11 @@ public class VectorEstatico<T> {
      * @throws ExcepcionVector si el vector está lleno.
      */
     public void agregar(T dato) {
-        // Implementar.
+        if (tamanioLogico >= tamanioFisico){
+            throw new ExcepcionVector("El vector esta lleno, no se pueden agregar mas elementos");
+        }
+        datos[tamanioLogico] = dato;
+        tamanioLogico = tamanioLogico + 1;
     }
 
     /**
@@ -59,7 +75,18 @@ public class VectorEstatico<T> {
      *                         o si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if(tamanioLogico >= tamanioFisico){
+            throw new ExcepcionVector("El vector esta lleno, no se pueden agregar mas elementos");
+        }
+
+        if(indice < 0 || indice > tamanioLogico){
+            throw new ExcepcionVector("El indice pasado (" + indice + ") no es valido");
+        }
+        for (int contador = tamanioLogico; contador > indice; contador--) {
+            datos[contador] = datos[contador - 1];
+        }
+        datos[indice] = dato;
+        tamanioLogico = tamanioLogico + 1;
     }
 
     /**
@@ -69,8 +96,13 @@ public class VectorEstatico<T> {
      * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0){
+            throw new ExcepcionVector("El vector esta vacio");
+        }
+        T elementoBorrado = datos[tamanioLogico - 1];
+        tamanioLogico = tamanioLogico - 1;
+
+        return elementoBorrado;
     }
 
     /**
@@ -93,8 +125,23 @@ public class VectorEstatico<T> {
      *                         o si el índice no es válido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0){
+            throw new ExcepcionVector("El vector esta vacio");
+        }
+
+        if (indice < 0 || indice >= tamanioLogico){
+            throw new ExcepcionVector("El indice pasado (" + indice + ") no es valido");
+        }
+
+        T elementoBorrado = datos[indice];
+
+        for (int contador = indice; contador < tamanioLogico - 1; contador++){
+            datos[contador] = datos[contador + 1];
+        }
+
+        tamanioLogico = tamanioLogico - 1;
+
+        return elementoBorrado;
     }
 
     /**
@@ -107,8 +154,10 @@ public class VectorEstatico<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= tamanioLogico){
+            throw new ExcepcionVector("El indice pasado (" + indice + ") no es valido");
+        }
+        return datos[indice];
     }
 
     /**
@@ -121,7 +170,10 @@ public class VectorEstatico<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= tamanioLogico){
+            throw new ExcepcionVector("El indice pasado (" + indice + ") no es valido");
+        }
+        datos[indice] = dato;
     }
 
     /**
@@ -130,8 +182,7 @@ public class VectorEstatico<T> {
      * @return el tamaño del vector.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return tamanioLogico;
     }
 
     /**
@@ -140,8 +191,7 @@ public class VectorEstatico<T> {
      * @return el tamaño máximo del vector.
      */
     public int tamanioMaximo() {
-        // Implementar.
-        return 0;
+        return tamanioFisico;
     }
 
     /**
@@ -150,7 +200,22 @@ public class VectorEstatico<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        boolean esVacio = false;
+        if (tamanioLogico == 0){
+            esVacio = true;
+        }
+        return esVacio;
+    }
+
+    public void mostrar() { // Permite mostrar el vector con formato vector (es algo estetico)
+        int contador;
+
+        System.out.print("[");
+        for (contador = 0; contador < tamanioLogico; contador++) {
+            System.out.print(datos[contador]);
+            if (contador < tamanioLogico - 1)
+                System.out.print(", ");
+        }
+        System.out.println("]");
     }
 }
