@@ -4,7 +4,7 @@ import org.ayed.tda.vector.VectorEstatico;
 
 public class NumeroGrande {
     private VectorEstatico<Integer> digitos;
-    private static final int MAX_DIGITOS = 50; // Máximo de dígitos permitidos
+    private static final int MAX_DIGITOS = 50;
     private boolean esNegativo;
 
     public NumeroGrande() {
@@ -20,7 +20,7 @@ public class NumeroGrande {
      */
     public NumeroGrande(String numero) {
         if (numero.length() > MAX_DIGITOS) {
-            throw new IllegalArgumentException("El número tiene más de 50 dígitos");
+            throw new ExcepcionNumeroGrande("El número tiene más de 50 dígitos");
         }
 
         this.digitos = new VectorEstatico<>(MAX_DIGITOS);
@@ -35,7 +35,7 @@ public class NumeroGrande {
         for (int i = inicio; i < numero.length(); i++) {
             char c = numero.charAt(i); // Agarra los caracteres uno por uno
             if (!Character.isDigit(c)) {
-                throw new IllegalArgumentException("El número contiene caracteres inválidos");
+                throw new ExcepcionNumeroGrande("El número contiene caracteres inválidos");
             }
             this.digitos.agregar(Character.getNumericValue(c)); // Convierte el caracter a número entero y lo guarda en
                                                                 // el vector
@@ -54,22 +54,21 @@ public class NumeroGrande {
      */
     public void agregarDigito(char digito, int indice) {
         if (!Character.isDigit(digito)) {
-            throw new IllegalArgumentException("Debe ser un dígito entre '0' y '9'");
+            throw new ExcepcionNumeroGrande("Debe ser un dígito entre '0' y '9'");
         }
 
         if (digitos.tamanio() >= MAX_DIGITOS) {
-            throw new IllegalArgumentException("Ya hay 50 dígitos");
+            throw new ExcepcionNumeroGrande("Ya hay 50 dígitos");
         }
 
         if (indice < 0 || indice > digitos.tamanio()) {
             throw new IndexOutOfBoundsException("Índice fuera de rango");
         }
 
-        // Si solo tenés agregar(), modificarDato() y eliminar(), necesitás mover los
-        // datos manualmente
-        for (int i = digitos.tamanio(); i > indice; i--) {
-            digitos.agregar(null); // expandís espacio
-            digitos.modificarDato(digitos.dato(i - 1), i);
+        digitos.agregar(digitos.dato(digitos.tamanio() - 1));
+
+        for (int i = digitos.tamanio() - 2; i > indice - 1; i--) {
+            digitos.modificarDato(digitos.dato(i), i + 1);
         }
         digitos.modificarDato(digito - '0', indice);
     }
@@ -81,7 +80,7 @@ public class NumeroGrande {
      * @param indice Índice a modificar.
      */
     public void modificarDigito(char digito, int indice) {
-        // Implementar.
+        digitos.modificarDato(digito - '0', indice);
     }
 
     /**
@@ -305,7 +304,7 @@ public class NumeroGrande {
      */
     public NumeroGrande dividir(NumeroGrande n2) {
         if (n2.toString().equals("0")) {
-            throw new IllegalArgumentException("No se puede dividir por cero.");
+            throw new ExcepcionNumeroGrande("No se puede dividir por cero.");
         }
 
         NumeroGrande divisorAbs = n2.absoluto();
@@ -345,7 +344,7 @@ public class NumeroGrande {
      */
     public NumeroGrande resto(NumeroGrande n2) {
         if (n2.toString().equals("0")) {
-            throw new IllegalArgumentException("No se puede dividir por cero.");
+            throw new ExcepcionNumeroGrande("No se puede dividir por cero.");
         }
 
         NumeroGrande cociente = this.dividir(n2);
