@@ -6,12 +6,12 @@ public class Carta {
 	private static final char TREBOL = '♣';
 	private static final char PICA = '♠';
 
-    private int valor;
+    private int puntaj;
     private int numero;
     private char palo;
 
-    public Carta(int valor) {
-        this.valor = valor;
+    public Carta(int puntaje) {
+        this.valor = puntaje;
     }
     
 	public Carta(int numero, char palo) {
@@ -22,7 +22,7 @@ public class Carta {
 		
 		this.palo = palo;
 		this.numero = numero;
-		this.valor = valor(numero, palo);
+		this.puntaje = puntaje(numero, palo);
 	}
 	
 	private boolean cartaValida(int numero, char palo) {
@@ -42,20 +42,20 @@ public class Carta {
 		return valida;
 	}
 	
-	private int valor(int numero, char palo) {
-		int valor = 0;
+	private int puntaje(int numero, char palo) {
+		int puntaje = 0;
 		if(numero <= 14 && numero > 10) {
-			valor = 10;
+			puntaje = 10;
 		}
 		else{
-			valor = numero;
+			puntaje = numero;
 		}
-		return valor;
+		return puntaje;
 	}
 	
-	public int valor() {
-		int valorCarta = valor(numero, palo);
-		return valorCarta;
+	public int puntaje() {
+		int puntajeCarta = puntaje(numero, palo);
+		return puntajeCarta;
 	}
 	public char palo() {
 		return palo;
@@ -81,15 +81,15 @@ public class Carta {
         if(numero() == cartaB.numero()) 
             sinergia += 15;
 
-        int distancia = 12 - Math.abs(valor() - cartaB.valor());
+        int distancia = 12 - Math.abs(puntaje() - cartaB.puntaje());
         sinergia += distancia;
 
         int numeroAleatorio = (int)(Math.random() * 6); 
         System.out.println("Numero aleatorio: " + numeroAleatorio);
         sinergia += numeroAleatorio;
 
-    public int getValor() {
-        return valor;
+    public int getpuntaje() {
+        return puntaje;
         return sinergia;
     }
 }
