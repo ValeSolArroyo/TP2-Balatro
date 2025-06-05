@@ -1,69 +1,95 @@
 package org.ayed.juego;
 
 public class Carta {
-    private int valor;
+    private static final char CORAZON = '♥';
+	private static final char DIAMANTE = '♦';
+	private static final char TREBOL = '♣';
+	private static final char PICA = '♠';
 
-    /**
-     * Constructor de carta.
-     * 
-     * @param valor Valor de la carta.
-     */
+    private int valor;
+    private int numero;
+    private char palo;
+
     public Carta(int valor) {
         this.valor = valor;
     }
-
-    /**
-     * Obtiene el valor de la carta.
-     * 
-     * @return el valor de la carta.
-     */
-    public int obtenerCarta() {
-        return valor;
-    }
-
-    /**
-     * Cambia el valor de la carta.
-     * 
-     * @param valor nuevo valor de la carta.
-     */
-    public void cambiarCarta(int valor) {
-        this.valor = valor;
-    }
-
-    /**
-     * Muestra el valor de la carta en consola.
-     */
-    public void mostrarCarta() {
-        System.out.println("Carta con valor: " + valor);
-    }
-
-    /**
-     * Representación en String de la carta.
-     * 
-     * @return una cadena que representa el valor de la carta.
-     */
-    public String cadenaDeCarta() {
-        return "Carta con valor: " + valor;
-    }
     
+	public Carta(int numero, char palo) {
+		boolean valida = cartaValida(numero, palo);
+		if(!valida) {
+			throw new IllegalArgumentException("La carta no es valida");
+		}
+		
+		this.palo = palo;
+		this.numero = numero;
+		this.valor = valor(numero, palo);
+	}
+	
+	private boolean cartaValida(int numero, char palo) {
+		boolean numeroValido = false;
+		boolean paloValido = false;
+		int minNumero = 2;
+		int maxNumero = 14;
+		
+		if(numero >= minNumero && numero <= maxNumero) {
+			numeroValido = true;
+		}
+		
+		if(palo == CORAZON || palo == DIAMANTE || palo == TREBOL || palo == PICA) {
+			paloValido = true;
+		}
+		boolean valida = (numeroValido == true && paloValido == true) ? true : false;
+		return valida;
+	}
+	
+	private int valor(int numero, char palo) {
+		int valor = 0;
+		if(numero <= 14 && numero > 10) {
+			valor = 10;
+		}
+		else{
+			valor = numero;
+		}
+		return valor;
+	}
+	
+	public int valor() {
+		int valorCarta = valor(numero, palo);
+		return valorCarta;
+	}
+	public char palo() {
+		return palo;
+	}
+	
+	public int numero() {
+		return numero;
+	}
+	
+
+
     /**
-     * Devuelve el puntaje que tiene cada carta.
+     * @param Carta con la que calcular la sinergia.
      * 
-     * @param valor Valor de la carta.
-     * @return el puntaje de cada carta.
+     * @return la sinergia entre la carta desde la que se llama el metodo y la carta pasada por parametro.
      */
-    public int obtenerPuntajeCarta() {
-        switch (valor) {
-            case 1:  // As
-                return 45;
-            case 11: // Jota
-                return 32;
-            case 12: // Reina
-                return 34;
-            case 13: // Rey
-                return 36;
-            default: // 2 al 10
-                return valor * 3;
-        }
+    public int sinergia(Carta cartaB){
+        int sinergia = 0;
+
+        if(palo() == cartaB.palo())
+            sinergia += 5;
+
+        if(numero() == cartaB.numero()) 
+            sinergia += 15;
+
+        int distancia = 12 - Math.abs(valor() - cartaB.valor());
+        sinergia += distancia;
+
+        int numeroAleatorio = (int)(Math.random() * 6); 
+        System.out.println("Numero aleatorio: " + numeroAleatorio);
+        sinergia += numeroAleatorio;
+
+    public int getValor() {
+        return valor;
+        return sinergia;
     }
 }
