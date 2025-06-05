@@ -26,7 +26,7 @@ public class Menu{
                     System.out.println("Ingrese su nombre:");
                     nombre = scanner.nextLine;
                     while (ronda < 3 || !perdio) {
-                    	menuMano;
+                    	menuMano();
                     }
                     
                     guardarClasificacion(nombre, );

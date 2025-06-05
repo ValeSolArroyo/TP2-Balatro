@@ -1,9 +1,30 @@
 package org.ayed.juego;
 
+import org.ayed.tda.numeroGrande.NumeroGrande;
+
 public class Mano {
-    private Carta[] cartas = new Carta[5];
+    private static final int MAX_CARTAS_JUGADA = 5;
+	private static final int MAX_CARTAS = 10;
+
+    private Carta[] cartas;
     private int cantidadCartas = 0;
-    private int puntajeTotal;
+    private Joker[] jokers;
+	private Joker[] jokersUsados;
+	int jokersJugando;
+    private NumeroGrande puntajeTotal;
+
+
+    /*
+     * Constructor Mano
+     */
+    public Mano(){
+        this.cartas = new Carta[5];
+        this.cantidadCartas = 0;
+        this.jokers = Joker.inicializarJokers();
+        this.jokersUsados = new Joker[5];
+        this.jokersJugando = 0;
+        this.puntajeTotal = new NumeroGrande("0");
+    }
 
     /**
      * Agrega carta o Joker a la mano.
@@ -26,7 +47,7 @@ public class Mano {
     public int calcularValorCartas() {
         int suma = 0;
         for (int i = 0; i < cantidadCartas; i++) {
-            suma += cartas[i].obtenerPuntajeCarta();
+            suma += cartas[i].puntaje();
         }
         return suma;
     }
@@ -36,17 +57,15 @@ public class Mano {
      * 
      * @return el puntaje total.
      */
-    public int calcularPuntajeTotal() {
-        
-    }
+    //public int calcularPuntajeTotal() { }
 
     /**
      *Muestra el puntaje obtenido. 
      */
-    public void mostrarPuntaje() {
+    /*public void mostrarPuntaje() {
         int puntaje = calcularPuntajeTotal();
         System.out.println("Puntaje total de la mano: " + puntaje);
-    }
+    }*/
     
     /**
      * Devuelve la cantidad de cartas en la mano.
@@ -57,9 +76,7 @@ public class Mano {
         return cantidadCartas;
     }
     
-    public jugarRonda() {
-    	
-    }
+   /*  public jugarRonda() {	} */
     
     /*
     
@@ -78,29 +95,29 @@ public class Mano {
     /*
      
     preCondicion:posicionCarta tiene que ser un numero >= 0 y ser una posicion valida,
-    postCondicion: elimina la carta del vector cartas que esta en la posicion indicada*/,
+    postCondicion: elimina la carta del vector cartas que esta en la posicion indicada*/
     private void descartarCarta(int posicionCarta) {
         if (posicionCarta < 0 || posicionCarta  > MAX_CARTAS - 1) {
-            System.out.println("Índice inválido: " + posicionCarta + " (cartas en mano: " + cantCartas + ")");
+            System.out.println("Índice inválido: " + posicionCarta + " (cartas en mano: " + cantidadCartas + ")");
             return;
         }
 
-        if(posicionCarta == cantCartas - 1) {
-            cantCartas --;}
+        if(posicionCarta == cantidadCartas - 1) {
+            cantidadCartas --;}
         else {
-            cartas[posicionCarta] = cartas[cantCartas - 1];
-            cantCartas --;}}
+            cartas[posicionCarta] = cartas[cantidadCartas - 1];
+            cantidadCartas --;}}
     
     //saca el comodin de modo uso
-    	public void noUsarComodin(String[] comodines, int cantidad) {
+    	public void noUsarJoker(String[] jokersAEliminar, int cantidad) {
     		String nombre;
     		boolean inputValido;
 
     		for(int i = 0; i < cantidad; i++) {
-    			nombre = comodines[i];
-    			inputValido = esComodinValido(nombre);
+    			nombre = jokersAEliminar[i];
+    			inputValido = Joker.esValido(nombre);
 
-    			if(comodinesJugando == 0) {
+    			if(jokersJugando == 0) {
     				throw new IllegalArgumentException("No tenes ningun comodin en uso.");
     			}
     			else if(!inputValido) {
@@ -117,12 +134,11 @@ public class Mano {
         int i = 0;
         boolean eliminado = false;
 
-        while(!eliminado && i < comodinesJugando) {
-            if (comodinesUsados[i].nombre().equals(nombreComodin)) {
-                eliminarComodin(i);
+        while(!eliminado && i < jokersJugando) {
+            if (jokersUsados[i].nombre().equals(nombreComodin)) {
+                eliminarJoker(i);
                 eliminado = true;
             }
-
             i++;
         }
     }
@@ -130,11 +146,14 @@ public class Mano {
     /*preCndicion: ingresar una posicion valida a eliminar
      
 	elimina el comodin del vector uso*/
-    private void eliminarComodin(int posicion) {
-    	if(comodinesJugando == 1 || posicion == comodinesJugando - 1) {
-    		comodinesJugando --;}
+    private void eliminarJoker(int posicion) {
+    	if(jokersJugando == 1 || posicion == jokersJugando - 1) {
+    		jokersJugando --;
+        }
     	else {
-    		comodinesUsados[posicion] = comodinesUsados[comodinesJugando - 1];
-    		comodinesJugando --;}}
+    		jokersUsados[posicion] = jokersUsados[jokersJugando - 1];
+    		jokersJugando --;
+        }
+    }
 
 }

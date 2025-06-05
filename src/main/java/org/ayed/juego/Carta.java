@@ -67,8 +67,8 @@ public class Carta {
      * 
      * @return la sinergia entre la carta desde la que se llama el metodo y la carta pasada por parametro.
      */
-    public int sinergia(Carta cartaB){
-        int sinergia = 0;
+    public Integer sinergia(Carta cartaB){
+        	Integer sinergia = 0;
 
         if(palo() == cartaB.palo())
             sinergia += 5;
