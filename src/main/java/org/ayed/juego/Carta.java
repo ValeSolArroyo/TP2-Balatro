@@ -6,13 +6,10 @@ public class Carta {
 	private static final char TREBOL = '♣';
 	private static final char PICA = '♠';
 
-    private int puntaj;
+    private int puntaje;
     private int numero;
     private char palo;
 
-    public Carta(int puntaje) {
-        this.valor = puntaje;
-    }
     
 	public Carta(int numero, char palo) {
 		boolean valida = cartaValida(numero, palo);
@@ -54,8 +51,7 @@ public class Carta {
 	}
 	
 	public int puntaje() {
-		int puntajeCarta = puntaje(numero, palo);
-		return puntajeCarta;
+		return puntaje;
 	}
 	public char palo() {
 		return palo;
@@ -65,7 +61,6 @@ public class Carta {
 		return numero;
 	}
 	
-
 
     /**
      * @param Carta con la que calcular la sinergia.
@@ -88,8 +83,6 @@ public class Carta {
         System.out.println("Numero aleatorio: " + numeroAleatorio);
         sinergia += numeroAleatorio;
 
-    public int getpuntaje() {
-        return puntaje;
-        return sinergia;
-    }
+		return sinergia;
+	}	
 }
