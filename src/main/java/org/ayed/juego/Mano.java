@@ -5,13 +5,16 @@ import org.ayed.tda.numeroGrande.NumeroGrande;
 public class Mano {
     private static final int MAX_CARTAS_JUGADA = 5;
 	private static final int MAX_CARTAS = 10;
-
+    private static final int JOKERS = 10;
+	private static final int JOKERS_USADOS = 5;
+	
     private Carta[] cartas;
     private int cantidadCartas = 0;
     private Joker[] jokers;
 	private Joker[] jokersUsados;
-	int jokersJugando;
+	private int jokersJugando;
     private NumeroGrande puntajeTotal;
+    private NumeroGrande dinero;
 
 
     /*
@@ -27,7 +30,7 @@ public class Mano {
     }
 
     /**
-     * Agrega carta o Joker a la mano.
+     * Agrega carta a la mano.
      * 
      * @param carta Carta que se va a agregar.
      */
@@ -106,8 +109,73 @@ public class Mano {
             cantidadCartas --;}
         else {
             cartas[posicionCarta] = cartas[cantidadCartas - 1];
-            cantidadCartas --;}}
+            cantidadCartas --;
+        }
+    }
+
+
+    /**
+	 * @param vector con el nombre de los jokers a usar y la cantidad, ingresar comodines validos y no mas de 5
+     * 
+     *  postCondicion: pone esos comodines en el vector de uso
+	 **/ 
+	public void usarJoker(String[] jokersAUsar, int cantidad) {
+		String nombre;
+		boolean inputValido;
+		boolean yaUsado;
+		for(int i= 0; i <cantidad; i ++) {
+			nombre = jokersAUsar[i];
+			inputValido = Joker.esValido(nombre);
+			yaUsado = jokerEnUso(nombre);
+			
+			if(jokersJugando == 5) {
+				throw new IllegalArgumentException("Podes tener como maximo 5 jokers en uso. Saca uno para agregar otro.");
+			}
+			else if(!inputValido) {
+				throw new IllegalArgumentException("El nombre no es valido.");
+			}
+			else if(yaUsado) {
+				throw new IllegalArgumentException("El joker ya esta en uso.");
+			}
+			
+			Joker jokerPedido = buscarJoker(nombre);
+			jokersUsados [jokersJugando] = jokerPedido;
+			jokersJugando ++;
+		}
+	}
     
+    /*
+	 * @param nombre:  ingresar un comodin valido
+	 * postCondicion: devuelve el comodin buscado
+     */
+	private Joker buscarJoker(String nombre) {
+		int i = 0;
+		boolean encontrado = false;
+		Joker jokerBuscado = null;
+		
+		while(!encontrado && i < JOKERS) {
+			if(jokers[i].nombre().equals(nombre)) {
+				jokerBuscado = jokers[i];
+				encontrado = true;
+			}
+			i++;
+		}
+	return jokerBuscado;
+	}
+
+    /*
+	 * devuelve si el comodin esta en uso
+	 */
+	private boolean jokerEnUso(String nombre) {
+        boolean enUso = false;
+        for(int i = 0; i < jokersJugando && !enUso; i ++) {
+            if(jokersUsados[i].nombre().equals(nombre)) {
+                enUso = true;
+            }
+        }
+        return enUso;
+    }    
+
     //saca el comodin de modo uso
     	public void noUsarJoker(String[] jokersAEliminar, int cantidad) {
     		String nombre;
@@ -143,9 +211,10 @@ public class Mano {
         }
     }
 
-    /*preCndicion: ingresar una posicion valida a eliminar
-     
-	elimina el comodin del vector uso*/
+    /*
+     * @param posicion  ingresar una posicion valida a eliminar
+     * elimina el comodin del vector uso en dicha posicion
+     */
     private void eliminarJoker(int posicion) {
     	if(jokersJugando == 1 || posicion == jokersJugando - 1) {
     		jokersJugando --;
@@ -156,4 +225,62 @@ public class Mano {
         }
     }
 
+
+    //muestra todos los comodines disponibles
+	public void mostrarJokers( ) {
+		System.out.println("Jokers disponibles: ");
+		System.out.print("{  ");
+		String nombre;
+		int valor;
+		for(int i = 0; i < JOKERS; i++) {
+			nombre = jokers[i].nombre();
+			valor = jokers[i].valor();
+			System.out.print("  "+ nombre +": valor = " + valor +"  ");
+		}
+		System.out.print("} ");
+	}
+	
+	//muestra los comodines en uso
+	public void mostrarJokersUsados( ) {
+		System.out.println("Jokers en uso: ");
+		System.out.print("{  ");
+		String nombre;
+		int valor;
+		for(int i = 0; i < jokersJugando; i++) {
+			nombre = jokersUsados[i].nombre();
+			valor = jokersUsados[i].valor();
+			System.out.print(nombre +": valor:" + valor +"  ");
+		}
+		System.out.println("}");
+	}
+
+    /**
+     * @return  la cantidad de puntos de los comodines en uso
+     * 
+	 **/
+	public NumeroGrande puntajeJokers() {
+		int puntos = 0;
+		for(int i = 0; i < jokersJugando; i ++) {
+			puntos += jokersUsados[i].valor();
+		}
+		NumeroGrande puntaje = new NumeroGrande(String.valueOf(puntos));
+		return puntaje;
+	}		
+
+
+    /*preCondicion: ingresar una ganancia positiva
+	 *postCondicion:incrmenta el dinero con la ganancia pasada 
+	 * */
+	public void incrementarDinero(NumeroGrande ganancia) {
+		NumeroGrande total = dinero.sumar(ganancia);
+		dinero = total;
+	}
+	
+	//muestra el dinero
+	public void mostrarDinero() {
+		System.out.print("Tu dinero es:");
+		dinero.mostrar(); // hay que implementar mostrar en NumeroGrande
+	}
 }
+
+

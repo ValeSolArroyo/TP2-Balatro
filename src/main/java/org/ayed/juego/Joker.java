@@ -32,7 +32,7 @@ public class Joker {
      * 
      * @return valor del Joker.
      */
-    public int obtenerValor() {
+    public int valor() {
         return valor;
     }
 
