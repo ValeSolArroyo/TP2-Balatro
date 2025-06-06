@@ -3,13 +3,14 @@ package org.ayed.juego;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
 public class Mano {
-    private static final int MAX_CARTAS_JUGADA = 5;
-	private static final int MAX_CARTAS = 10;
+    private static final int MAX_cartasJugadas_JUGADA = 5;
+	private static final int MAX_cartasJugadas = 10;
     private static final int JOKERS = 10;
 	private static final int JOKERS_USADOS = 5;
 	
-    private Carta[] cartas;
-    private int cantidadCartas = 0;
+    private Carta[] cartasMano;
+    private Carta[] cartasJugadas;
+    private int cantCartasJugadas = 0;
     private Joker[] jokers;
 	private Joker[] jokersUsados;
 	private int jokersJugando;
@@ -19,10 +20,12 @@ public class Mano {
 
     /*
      * Constructor Mano
+     * @param se pasa un vector de 9 cartas correspondiente a la mano
      */
-    public Mano(){
-        this.cartas = new Carta[5];
-        this.cantidadCartas = 0;
+    public Mano(Carta[] cartasMano){
+        this.cartasMano = cartasMano;
+        this.cartasJugadas = new Carta[5];
+        this.cantCartasJugadas = 0;
         this.jokers = Joker.inicializarJokers();
         this.jokersUsados = new Joker[5];
         this.jokersJugando = 0;
@@ -35,22 +38,22 @@ public class Mano {
      * @param carta Carta que se va a agregar.
      */
     public void agregarCarta(Carta carta) {
-        if (cantidadCartas < 5) {
-            cartas[cantidadCartas++] = carta;
+        if (cantCartasJugadas < 5) {
+            cartasJugadas[cantCartasJugadas++] = carta;
         } else {
-            System.out.println("Ya hay 5 cartas en la mano.");
+            System.out.println("Ya hay 5 cartasJugadas en la mano.");
         }
     }
 
     /**
-     * Suma el valor de las cartas en la mano.
+     * Suma el valor de las cartasJugadas en la mano.
      * 
-     * @return el total del puntaje de las cartas.
+     * @return el total del puntaje de las cartasJugadas.
      */
-    public int calcularValorCartas() {
+    public int calcularValorcartasJugadas() {
         int suma = 0;
-        for (int i = 0; i < cantidadCartas; i++) {
-            suma += cartas[i].puntaje();
+        for (int i = 0; i < cantCartasJugadas; i++) {
+            suma += cartasJugadas[i].puntaje();
         }
         return suma;
     }
@@ -71,20 +74,20 @@ public class Mano {
     }*/
     
     /**
-     * Devuelve la cantidad de cartas en la mano.
+     * Devuelve la cantidad de cartasJugadas en la mano.
      * 
-     * @return la cantidad de cartas.
+     * @return la cantidad de cartasJugadas.
      */
-    public int cantidadCartas() {
-        return cantidadCartas;
+    public int cantCartasJugadas() {
+        return cantCartasJugadas;
     }
     
    /*  public jugarRonda() {	} */
     
     /*
     
-    preCondicion: ingresar un vector de String con las cartas a Descartar y cantDescarte tiene que ser un numero mayor a 0
-    postCondicion: Saca del vector cartas, las cartas que estan en el vector descartes
+    preCondicion: ingresar un vector de String con las cartasJugadas a Descartar y cantDescarte tiene que ser un numero mayor a 0
+    postCondicion: Saca del vector cartasJugadas, las cartasJugadas que estan en el vector descartes
      */
     public void descartar(String[] descartes, int cantDescartes) {
         int posicionCarta;
@@ -98,18 +101,18 @@ public class Mano {
     /*
      
     preCondicion:posicionCarta tiene que ser un numero >= 0 y ser una posicion valida,
-    postCondicion: elimina la carta del vector cartas que esta en la posicion indicada*/
+    postCondicion: elimina la carta del vector cartasJugadas que esta en la posicion indicada*/
     private void descartarCarta(int posicionCarta) {
-        if (posicionCarta < 0 || posicionCarta  > MAX_CARTAS - 1) {
-            System.out.println("Índice inválido: " + posicionCarta + " (cartas en mano: " + cantidadCartas + ")");
+        if (posicionCarta < 0 || posicionCarta  > MAX_cartasJugadas - 1) {
+            System.out.println("Índice inválido: " + posicionCarta + " (cartasJugadas en mano: " + cantCartasJugadas + ")");
             return;
         }
 
-        if(posicionCarta == cantidadCartas - 1) {
-            cantidadCartas --;}
+        if(posicionCarta == cantCartasJugadas - 1) {
+            cantCartasJugadas --;}
         else {
-            cartas[posicionCarta] = cartas[cantidadCartas - 1];
-            cantidadCartas --;
+            cartasJugadas[posicionCarta] = cartasJugadas[cantCartasJugadas - 1];
+            cantCartasJugadas --;
         }
     }
 

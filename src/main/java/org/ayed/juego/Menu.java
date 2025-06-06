@@ -6,7 +6,9 @@ import org.ayed.juego.ManejoArchivo;
 public class Menu{
 	public void menuMain() {
         Scanner scanner = new Scanner(System.in);
-        Mano mano = new Mano();
+        Mazo mazo = new Mazo();
+        mazo.mezclar();
+        Mano mano = new Mano(mazo.repartirMano());
 
         int opcion;
         do {
