@@ -9,6 +9,7 @@ public class Menu{
         Mazo mazo = new Mazo();
         mazo.mezclar();
         Mano mano = new Mano(mazo.repartirMano());
+        int numeroAleatorio = (int)(Math.random() * 6); 
 
         int opcion;
         do {

@@ -67,8 +67,8 @@ public class Carta {
      * 
      * @return la sinergia entre la carta desde la que se llama el metodo y la carta pasada por parametro.
      */
-    public Integer sinergia(Carta cartaB){
-        	Integer sinergia = 0;
+    public int sinergia(Carta cartaB, int numeroAleatorio){
+        	int sinergia = 0;
 
         if(palo() == cartaB.palo())
             sinergia += 5;
@@ -79,8 +79,6 @@ public class Carta {
         int distancia = 12 - Math.abs(puntaje() - cartaB.puntaje());
         sinergia += distancia;
 
-        int numeroAleatorio = (int)(Math.random() * 6); 
-        System.out.println("Numero aleatorio: " + numeroAleatorio);
         sinergia += numeroAleatorio;
 
 		return sinergia;
