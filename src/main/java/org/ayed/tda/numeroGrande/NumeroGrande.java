@@ -244,6 +244,23 @@ public class NumeroGrande {
     }
 
     /**
+     * Compara dos NumeroGrande 
+     * 
+     * @param a Primer número.
+     * @param b Segundo número.
+     * @return -1 si a < b, 1 si a > b, 0 si a = b.
+     */
+    public int comparar(NumeroGrande a, NumeroGrande b) {
+        // Si los signos son diferentes
+        if (a.esNegativo && !b.esNegativo) return -1;
+        if (!a.esNegativo && !b.esNegativo) return 1;
+        
+        // Si ambos tienen el mismo signo
+        int comparacion = compararAbsoluto(a, b);
+        return a.esNegativo ? -comparacion : comparacion;    
+    }
+
+    /**
      * Multiplica este número con otro.
      *
      * @param n2 Otro número.
