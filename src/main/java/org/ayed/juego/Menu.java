@@ -4,13 +4,28 @@ import java.util.Scanner;
 import org.ayed.juego.ManejoArchivo;
 
 public class Menu{
-	public void menuMain() {
-        Scanner scanner = new Scanner(System.in);
-        Mazo mazo = new Mazo();
-        mazo.mezclar();
-        Mano mano = new Mano(mazo.repartirMano());
-        int numeroAleatorio = (int)(Math.random() * 6); 
+    private int numeroAleatorio;
+    private Mazo mazo;
+    private int [][] grafoSinergia;
+    private Mano mano;
+	private String nombre;
+	private int ronda;
+    private int puntajeObjetivo;
+	private boolean perdio;
 
+    public Menu(){
+        this.numeroAleatorio = (int)(Math.random() * 6);
+        this.mazo = new Mazo();
+        this.grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
+        this.mano = new Mano(mazo.repartirMano());
+        this.nombre = null;
+        this.ronda = 0;
+        this.puntajeObjetivo =250;
+        this.perdio = false;
+    }
+
+	public void menuMain() {
+        Scanner scanner = new Scanner(System.in); 
         int opcion;
         do {
             System.out.println("\n--- MENÚ BALATRO ---");
@@ -22,17 +37,17 @@ public class Menu{
 
             switch (opcion) {
                 case 1:
-                    mostrarClasificacion();
+                    System.out.println("CLasificacion");//mostrarClasificacion();
                     break;
 
                 case 2:
                     System.out.println("Ingrese su nombre:");
-                    nombre = scanner.nextLine;
+                    nombre = scanner.nextLine();
                     while (ronda < 3 || !perdio) {
                     	menuMano();
                     }
                     
-                    guardarClasificacion(nombre, );
+                   // guardarClasificacion(nombre, );
                     break;
 
                 case 0:
@@ -45,10 +60,14 @@ public class Menu{
 
         } while (opcion != 0);
 
-        scanner.close();
+        //scanner.close();
 	}
 	
+	/**
+	 * 
+	 */
 	public void menuMano() {
+        Scanner scanner = new Scanner(System.in);
 		int opcion;
         do {
             System.out.println("\n--- MENÚ Ronda ---");
@@ -61,30 +80,57 @@ public class Menu{
             System.out.println("7. Hacer trampa por Fuerza bruta.");
             System.out.println("8. Hacer trampa por generativo.");
             System.out.print("Elija una opción: ");
+            mano.mostrarCartasMano();
+            mano.mostrarCartasJugando();
+            mano.mostrarJokers();
+            mano.mostrarJokersUsados();
             opcion = scanner.nextInt();
+            scanner.nextLine();
             
             switch (opcion) {
         		case 1:
-        			agregarCarta;
+                    System.out.println("Ingresa el numero de la carta a agregar: 0,6,5 (ejemplo)");
+                    String entrada = scanner.nextLine();
+                    String[] cartasAgregar = entrada.split(",");
+                    for (String parte : cartasAgregar) {
+                        int numero = Integer.parseInt(parte.trim());
+                        Carta cartaAAgregar = mano.obtenerCarta(numero);
+                        mano.agregarCarta(cartaAAgregar);
+                    }
         			break;
         		
         		case 2:
-        			quitarCarta;
+        			System.out.println("Ingresa las posiciones de las cartas a descartar (separadas por coma, ej: 0,1,4): ");
+                    entrada = scanner.nextLine();
+                    String[] descartes = entrada.split(",");
+                    mano.descartar(descartes, descartes.length);
         			break;
         		
         		case 3:
-        			agregarJoker;
-        			break;
+        			System.out.println("Ingresa los nombres de los jokers a usar, separados por coma (ej: J1,J2): "); // Consumir el salto de línea pendiente
+                    entrada = scanner.nextLine();          // Leer toda la línea
+                    String[] jokersAUsar = entrada.split(",");   // Separar por coma
+                    int cantidad = jokersAUsar.length;
+                    mano.usarJoker(jokersAUsar, cantidad);
+        		break;
         		
         		case 4:
-        			quitarJoker;
+        			System.out.println("Ingresa los nombres de los jokers a descartar, separados por coma (ej: J1,J2): "); // Consumir el salto de línea pendiente
+                    entrada = scanner.nextLine();          // Leer toda la línea
+                    String[] jokersADescartar = entrada.split(",");   // Separar por coma
+                    cantidad = jokersADescartar.length;
+                    mano.noUsarJoker(jokersADescartar, cantidad);
         			break;
         		
         		case 5:
-        			jugarRonda;
+        		    ronda += 1;	
+                    mano.mostrarPuntajeTotal();
+                    mano.mostrarDinero();
+                    mano.mostrarJokersUsados();
+                    mano.mostrarCartasJugando();
         			break;
         			
-        		case 6:
+        		/*case 6:
         			trampaGreedy;
         			break;
         		
@@ -97,13 +143,13 @@ public class Menu{
         			break;
         		
         		default:
-        			System.out.println("Opción no válida.");
+        			System.out.println("Opción no válida."); */
         			
-            } while (opcion != 0);
-        }
+            } 
+        }while (opcion != 0);
 	}
-	
-	public boolean perdio(int puntajeRonda, int ronda) {
+
+	/*public boolean perdio(int puntajeRonda, int ronda) {
 		boolean perdio = false;
 		if (ronda == 1 && puntajeRonda < 250) {
 			perdio = true;
@@ -112,5 +158,13 @@ public class Menu{
 		} else if (puntajeRonda < 500) {
 			perdio = true;
 		}
-	}
+	} */
+
+    /*public boolean perdio() {
+        int puntajeObjetivoAlcanzado = 0;//puntajeObjetivo.comparar(mano.calcularPuntajeTotal());
+        if(puntajeObjetivoAlcanzado <= 0)
+            return false;
+        else
+            return true;    
+    }*/                
 }

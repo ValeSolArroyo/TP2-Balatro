@@ -38,6 +38,13 @@ public class Carta {
 		boolean valida = (numeroValido == true && paloValido == true) ? true : false;
 		return valida;
 	}
+
+	public boolean mismaCarta(Carta carta){
+		boolean iguales = false;
+		if(palo == carta.palo() && numero == carta.numero())
+			iguales = true;
+		return iguales;
+	}
 	
 	private int puntaje(int numero, char palo) {
 		int puntaje = 0;

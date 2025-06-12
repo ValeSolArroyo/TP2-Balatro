@@ -3,14 +3,14 @@ package org.ayed.juego;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
 public class Mano {
-    private static final int MAX_cartasJugadas_JUGADA = 5;
-	private static final int MAX_cartasJugadas = 10;
+    private static final int MAX_CARTAS_JUGANDO= 5;
+	private static final int MAX_CARTAS_MANO = 9;
     private static final int JOKERS = 10;
 	private static final int JOKERS_USADOS = 5;
 	
     private Carta[] cartasMano;
-    private Carta[] cartasJugadas;
-    private int cantCartasJugadas = 0;
+    private Carta[] cartasJugando;
+    private int cantCartasJugando;
     private Joker[] jokers;
 	private Joker[] jokersUsados;
 	private int jokersJugando;
@@ -24,8 +24,8 @@ public class Mano {
      */
     public Mano(Carta[] cartasMano){
         this.cartasMano = cartasMano;
-        this.cartasJugadas = new Carta[5];
-        this.cantCartasJugadas = 0;
+        this.cartasJugando = new Carta[5];
+        this.cantCartasJugando = 0;
         this.jokers = Joker.inicializarJokers();
         this.jokersUsados = new Joker[5];
         this.jokersJugando = 0;
@@ -38,24 +38,45 @@ public class Mano {
      * @param carta Carta que se va a agregar.
      */
     public void agregarCarta(Carta carta) {
-        if (cantCartasJugadas < 5) {
-            cartasJugadas[cantCartasJugadas++] = carta;
+        if(cartaYaAgregada(carta)){
+            System.out.println("La carta " + carta.numero() + "" + carta.palo() + "ya estaba agregada");
+        }
+        else if (cantCartasJugando < 5) {
+            cartasJugando[cantCartasJugando++] = carta;
         } else {
-            System.out.println("Ya hay 5 cartasJugadas en la mano.");
+            System.out.println("Ya hay 5 cartasJugando en la mano.");
         }
     }
 
-    /**
-     * Suma el valor de las cartasJugadas en la mano.
-     * 
-     * @return el total del puntaje de las cartasJugadas.
-     */
-    public int calcularValorcartasJugadas() {
-        int suma = 0;
-        for (int i = 0; i < cantCartasJugadas; i++) {
-            suma += cartasJugadas[i].puntaje();
+    private boolean cartaYaAgregada(Carta carta){
+        boolean agregada = false;
+        int i = 0;
+        while(i < cantCartasJugando && agregada == false){
+            agregada = carta.mismaCarta(cartasJugando[i]);
+            i++;
         }
-        return suma;
+        return agregada;
+    }
+
+    public Carta obtenerCarta(int posicion){ 
+        if(posicion < 0 || posicion > MAX_CARTAS_MANO)
+            throw new IllegalArgumentException("El numero de carta es invalido");
+        
+        return cartasMano[posicion];
+    }   
+
+    /**
+     * Suma el valor de las cartasJugando en la mano.
+     * 
+     * @return el total del puntaje de las cartasJugando.
+     */
+    private NumeroGrande puntajeCartas() {
+        int suma = 0;
+        for (int i = 0; i < cantCartasJugando; i++) {
+            suma += cartasJugando[i].puntaje();
+        }
+        NumeroGrande puntajeTotal = new NumeroGrande(String.valueOf(suma));
+        return puntajeTotal;
     }
 
     /**
@@ -63,7 +84,13 @@ public class Mano {
      * 
      * @return el puntaje total.
      */
-    //public int calcularPuntajeTotal() { }
+    public NumeroGrande calcularPuntajeTotal() { 
+        NumeroGrande puntajeCartas = puntajeCartas();
+        NumeroGrande puntajeComodines = puntajeJokers();
+        puntajeTotal.sumar(puntajeCartas);
+        puntajeTotal.multiplicar(puntajeComodines);
+        return puntajeTotal;
+    }
 
     /**
      *Muestra el puntaje obtenido. 
@@ -74,48 +101,60 @@ public class Mano {
     }*/
     
     /**
-     * Devuelve la cantidad de cartasJugadas en la mano.
+     * Devuelve la cantidad de cartasJugando en la mano.
      * 
-     * @return la cantidad de cartasJugadas.
+     * @return la cantidad de cartasJugando.
      */
-    public int cantCartasJugadas() {
-        return cantCartasJugadas;
+    public int cantCartasJugando() {
+        return cantCartasJugando;
     }
     
    /*  public jugarRonda() {	} */
     
     /*
     
-    preCondicion: ingresar un vector de String con las cartasJugadas a Descartar y cantDescarte tiene que ser un numero mayor a 0
-    postCondicion: Saca del vector cartasJugadas, las cartasJugadas que estan en el vector descartes
+    preCondicion: ingresar un vector de String con las cartasJugando a Descartar y cantDescarte tiene que ser un numero mayor a 0
+    postCondicion: Saca del vector cartasJugando, las cartasJugando que estan en el vector descartes
      */
     public void descartar(String[] descartes, int cantDescartes) {
-        int posicionCarta;
+        boolean[] aEliminar = new boolean[cantCartasJugando]; // para marcar qué posiciones eliminar
 
-        for(int i = 1; i < cantDescartes; i ++) {
-            posicionCarta = Integer.parseInt(descartes[i]);
-            descartarCarta(posicionCarta);
+        // Marcar posiciones a eliminar
+        for (int i = 0; i < cantDescartes; i++) {
+            int pos = Integer.parseInt(descartes[i]);
+            if (pos >= 0 && pos < cantCartasJugando) 
+                aEliminar[pos] = true;
         }
+
+        // Reacomoda el vector en un solo recorrido
+        int nuevoIndice = 0;
+        for (int i = 0; i < cantCartasJugando; i++) {
+            if (!aEliminar[i]) {
+                cartasJugando[nuevoIndice] = cartasJugando[i];
+                nuevoIndice++;
+            }
+        }
+
+        cantCartasJugando = nuevoIndice;
     }
 
-    /*
-     
-    preCondicion:posicionCarta tiene que ser un numero >= 0 y ser una posicion valida,
-    postCondicion: elimina la carta del vector cartasJugadas que esta en la posicion indicada*/
-    private void descartarCarta(int posicionCarta) {
-        if (posicionCarta < 0 || posicionCarta  > MAX_cartasJugadas - 1) {
-            System.out.println("Índice inválido: " + posicionCarta + " (cartasJugadas en mano: " + cantCartasJugadas + ")");
-            return;
-        }
 
-        if(posicionCarta == cantCartasJugadas - 1) {
-            cantCartasJugadas --;}
-        else {
-            cartasJugadas[posicionCarta] = cartasJugadas[cantCartasJugadas - 1];
-            cantCartasJugadas --;
-        }
+
+    public void mostrarCartasMano(){
+        System.out.println("Cartas repartidas en la mano: { ");
+        for(int i = 0; i < MAX_CARTAS_MANO; i++)
+           System.out.println("Carta " + i + ": " + cartasMano[i].numero() + " " + cartasMano[i].palo());
+        
+        System.out.println("}");
     }
 
+    public void mostrarCartasJugando(){
+        System.out.println("Cartas seleccionadas de la mano: { ");
+        for(int i = 0; i < cantCartasJugando; i++)
+            System.out.println("Carta " +i +": " +cartasJugando[i].numero() + cartasJugando[i].palo());
+
+        System.out.println("}");
+    }
 
     /**
 	 * @param vector con el nombre de los jokers a usar y la cantidad, ingresar comodines validos y no mas de 5
@@ -282,8 +321,15 @@ public class Mano {
 	//muestra el dinero
 	public void mostrarDinero() {
 		System.out.print("Tu dinero es:");
-		dinero.mostrar(); // hay que implementar mostrar en NumeroGrande
+		//dinero.mostrar(); // hay que implementar mostrar en NumeroGrande
 	}
+
+    public void mostrarPuntajeTotal() {
+		System.out.print("Tu puntaje alcanzado en esta mano es:");
+		//puntajeTotal.mostrar(); // hay que implementar mostrar en NumeroGrande
+	}
+
+    
 }
 
 
