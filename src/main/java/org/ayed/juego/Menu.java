@@ -2,6 +2,7 @@ package org.ayed.juego;
 
 import java.util.Scanner;
 import org.ayed.juego.ManejoArchivo;
+import org.ayed.juego.Trampa;
 
 public class Menu{
     private int numeroAleatorio;
@@ -137,11 +138,11 @@ public class Menu{
         		/*case 6:
         			trampaGreedy;
         			break;
-        		
+        		*/
         		case 7:
-        			trampaFuerzaBruta;
+        			trampaFuerzaBruta(numeroAleatorio);
         			break;
-        	
+        		/*
         		case 8:
         			trampaGenerativa;
         			break;

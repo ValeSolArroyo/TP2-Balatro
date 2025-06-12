@@ -89,7 +89,7 @@ public class Mazo {
 		int [][] sinergias = new int [52][52];
 		 for (int i = 0; i < 52; i++) {
             for (int j = i + 1; j < 52; j++) {
-                int valor = mazo[i].sinergia(mazo[j], numeroAleatorio(0, 3));
+                int valor = mazo[i].sinergia(mazo[j], numeroAleatorio);
                 sinergias[i][j] = valor;
                 sinergias[j][i] = valor; // simétrico
             }

@@ -18,7 +18,7 @@ public class Mano {
     private NumeroGrande dinero;
 
 
-    /*
+    /**
      * Constructor Mano
      * @param se pasa un vector de 9 cartas correspondiente a la mano
      */
@@ -30,6 +30,10 @@ public class Mano {
         this.jokersUsados = new Joker[5];
         this.jokersJugando = 0;
         this.puntajeTotal = new NumeroGrande("0");
+    }
+    
+    public Carta[] cartasEnMano() {
+    	return cartasMano;
     }
 
     /**
