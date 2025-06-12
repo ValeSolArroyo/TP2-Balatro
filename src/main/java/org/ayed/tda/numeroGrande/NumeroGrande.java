@@ -250,14 +250,15 @@ public class NumeroGrande {
      * @param b Segundo número.
      * @return -1 si a < b, 1 si a > b, 0 si a = b.
      */
-    public int comparar(NumeroGrande a, NumeroGrande b) {
-        // Si los signos son diferentes
-        if (a.esNegativo && !b.esNegativo) return -1;
-        if (!a.esNegativo && !b.esNegativo) return 1;
-        
-        // Si ambos tienen el mismo signo
-        int comparacion = compararAbsoluto(a, b);
-        return a.esNegativo ? -comparacion : comparacion;    
+    public int comparar(NumeroGrande otro) {
+        // Comparar signos
+        if (this.esNegativo && !otro.esNegativo)
+            return -1;
+        if (!this.esNegativo && otro.esNegativo)
+            return 1;
+        // Comparar valores absolutos
+        int comparacion = compararAbsoluto(this, otro);
+        return this.esNegativo ? -comparacion : comparacion;
     }
 
     /**

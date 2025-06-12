@@ -32,7 +32,7 @@ public class Trampa {
 			NumeroGrande puntaje = mano.calcularPuntajeTotal();
 
 			// Ver si es mejor que el actual mejor
-			if (puntaje.esMayorQue(mejorPuntaje)) {
+			if (puntaje.comparar(mejorPuntaje) > 0) {
 				mejorPuntaje = new NumeroGrande(puntaje.toString()); // Guardar copia
 				for (int i = 0; i < 5; i++) {
 					mejorCombinacion[i] = cartasDisponibles[indices[i]];
