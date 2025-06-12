@@ -10,8 +10,10 @@ public class Menu{
     private Mano mano;
 	private String nombre;
 	private int ronda;
-    private int puntajeObjetivo;
+   // private NumeroGrande puntajeObjetivo;
 	private boolean perdio;
+    private final Scanner scanner;
+
 
     public Menu(){
         this.numeroAleatorio = (int)(Math.random() * 6);
@@ -20,12 +22,14 @@ public class Menu{
         this.mano = new Mano(mazo.repartirMano());
         this.nombre = null;
         this.ronda = 0;
-        this.puntajeObjetivo =250;
+        //this.puntajeObjetivo = new NumeroGrande("250");
         this.perdio = false;
+        this.scanner = new Scanner(System.in);
+
+        
     }
 
-	public void menuMain() {
-        Scanner scanner = new Scanner(System.in); 
+	public void menuMain() { 
         int opcion;
         do {
             System.out.println("\n--- MENÚ BALATRO ---");
@@ -52,6 +56,7 @@ public class Menu{
 
                 case 0:
                     System.out.println("Saliendo del juego.");
+                    scanner.close();
                     break;
 
                 default:
@@ -60,14 +65,13 @@ public class Menu{
 
         } while (opcion != 0);
 
-        //scanner.close();
+        
 	}
 	
 	/**
 	 * 
 	 */
 	public void menuMano() {
-        Scanner scanner = new Scanner(System.in);
 		int opcion;
         do {
             System.out.println("\n--- MENÚ Ronda ---");
@@ -160,11 +164,11 @@ public class Menu{
 		}
 	} */
 
-    /*public boolean perdio() {
-        int puntajeObjetivoAlcanzado = 0;//puntajeObjetivo.comparar(mano.calcularPuntajeTotal());
+    /*/public boolean perdio() {
+        int puntajeObjetivoAlcanzado = puntajeObjetivo.comparar(mano.calcularPuntajeTotal());
         if(puntajeObjetivoAlcanzado <= 0)
             return false;
         else
             return true;    
-    }*/                
+    }   */             
 }
