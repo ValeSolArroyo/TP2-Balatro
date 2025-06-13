@@ -4,7 +4,7 @@ import org.ayed.tda.numeroGrande.NumeroGrande;
 
 public class Mano {
     private static final int MAX_CARTAS_JUGANDO= 5;
-	private static final int MAX_CARTAS_MANO = 9;
+	private static final int MAX_CARTAS_MANO = 10;
     private static final int JOKERS = 10;
 	private static final int JOKERS_USADOS = 5;
 	
