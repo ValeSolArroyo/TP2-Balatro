@@ -143,15 +143,16 @@ public class Menu{
         		case 7:
                     Trampa trampa = new Trampa();
                     Carta[] cartasTrampa = trampa.mejorManoFuerzaBruta(mano.cartasEnMano());
-                    mostrarCartas(cartasTrampa);
+                    mano.setterCartasTrampa(cartasTrampa);
+                    mano.mostrarCartasJugando();
         			break;
         		
-        		case 8:
+        		/*case 8:
         			System.out.println("Ingrese la cantida de manos que quiere hacer competir para obtener la mejor:");
         			cantmanos = scanner.nextInt();
         			trampaAlgoritmoGenerativo(cantmanos);
         			break;
-        		
+        		*/
         		default:
         			System.out.println("Opción no válida.");
         			
@@ -159,13 +160,13 @@ public class Menu{
         }while (opcion != 0);
 	}
 
-    public void mostrarCartas(Carta[] cartas){
+   /*  public void mostrarCartas(Carta[] cartas){
         System.out.println("[");
         for (int i = 0; i < cartas.length ; i++) {
-            System.out.println(cartas[i].numero() + cartas[i].palo() + "\t" );
+            System.out.println(cartas[i].numero() +" " + cartas[i].palo() + "\t" );
         }
         System.out.println("]");
-    }
+    }*/
 
 	/*public boolean perdio(int puntajeRonda, int ronda) {
 		boolean perdio = false;

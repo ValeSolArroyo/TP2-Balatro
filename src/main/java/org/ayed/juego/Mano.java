@@ -333,6 +333,10 @@ public class Mano {
 		//puntajeTotal.mostrar(); // hay que implementar mostrar en NumeroGrande
 	}
 
+    public void setterCartasTrampa(Carta[] mejoreCartas){
+        cartasJugando = mejoreCartas;
+        cantCartasJugando = 5;
+    }
     
 }
 
