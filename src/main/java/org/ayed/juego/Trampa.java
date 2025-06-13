@@ -47,4 +47,48 @@ public class Trampa {
         }
         return suma;
     }
+    
+    // Algoritmo generativo
+    public Mano tramapaAlgoritmoGenerativo(int cantidadManos) {
+        Carta[] cartasDisponibles = mano.cartasEnMano(); // las 10 cartas iniciales
+        Random rnd = new Random();
+        Mano mejorMano = null;
+        NumeroGrande mejorPuntaje = new NumeroGrande("0");
+
+        for (int i = 0; i < cantidadManos; i++) {
+            // Seleccionar 5 cartas aleatorias sin repetición
+            Carta[] manoAleatoria = seleccionarCartasAleatorias(cartasDisponibles, 5, rnd);
+
+            // Crear objeto Mano con esas cartas
+            Mano manoTemporal = new Mano(manoAleatoria);
+
+            // Calcular puntaje de esa mano
+            NumeroGrande puntaje = manoTemporal.calcularPuntajeTotal();
+
+            // Verificar si es mejor que la mejor actual
+            if (puntaje.comparar(mejorPuntaje) > 0) {
+                mejorPuntaje = new NumeroGrande(puntaje.toString());
+                mejorMano = manoTemporal;
+            }
+        }
+
+        return mejorMano;
+    }
+
+    // Metodo para seleccionar 5 cartas de forma aleatoria de las 10 disponibles en la mano.
+    private Carta[] seleccionarCartasAleatorias(Carta[] cartasDisponibles, int cantidad, Random rnd) {
+        Carta[] seleccionadas = new Carta[cantidad];
+        boolean[] usadas = new boolean[cartasDisponibles.length];
+        int seleccionCount = 0;
+
+        while (seleccionCount < cantidad) {
+            int idx = rnd.nextInt(cartasDisponibles.length);
+            if (!usadas[idx]) {
+                seleccionadas[seleccionCount++] = cartasDisponibles[idx];
+                usadas[idx] = true;
+            }
+        }
+        return seleccionadas;
+    }
+
 } 
