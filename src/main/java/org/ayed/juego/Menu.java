@@ -74,6 +74,7 @@ public class Menu{
 	 */
 	public void menuMano() {
 		int opcion;
+		int cantmanos;
         do {
             System.out.println("\n--- MENÚ Ronda ---");
             System.out.println("1. Agregar una carta.");
@@ -144,13 +145,15 @@ public class Menu{
                     Carta[] cartasTrampa = trampa.mejorManoFuerzaBruta(mano.cartasEnMano());
                     mostrarCartas(cartasTrampa);
         			break;
-        		/*
+        		
         		case 8:
-        			trampaGenerativa;
+        			System.out.println("Ingrese la cantida de manos que quiere hacer competir para obtener la mejor:");
+        			cantmanos = scanner.nextInt();
+        			trampaAlgoritmoGenerativo(cantmanos);
         			break;
         		
         		default:
-        			System.out.println("Opción no válida."); */
+        			System.out.println("Opción no válida.");
         			
             } 
         }while (opcion != 0);
