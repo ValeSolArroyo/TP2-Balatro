@@ -1,74 +1,50 @@
 package org.ayed.juego;
 
-import org.ayed.tda.numeroGrande.NumeroGrande;
-
 public class Trampa {
-	private Mano mano;
+    private static Carta[] mejorManoGlobal;
+    private static int mejorPuntajeGlobal;
 
-	public Trampa(Mano mano) {
-		this.mano = mano;
-	}
+    public static Carta[] mejorManoFuerzaBruta(Carta[] cartasMano) {
+        if (cartasMano == null || cartasMano.length != 10) {
+            throw new IllegalArgumentException("Se requieren exactamente 10 cartas.");
+        }
 
-	public Carta[] trampaFuerzaBruta(int numeroAleatorio) {
-	    Carta[] cartasDisponibles = mano.cartasEnMano();
-	    int[] indices = {0, 1, 2, 3, 4};
-	    NumeroGrande mejorPuntaje = new NumeroGrande("0");
-	    Carta[] mejorCombinacion = new Carta[5];
+        mejorManoGlobal = new Carta[5];
+        mejorPuntajeGlobal = -1;
 
-	    boolean terminado = false;
-	    while (!terminado) {
-	        // Verificar que todas las cartas seleccionadas sean válidas (no null)
-	        boolean combinacionValida = true;
-	        for (int i = 0; i < 5 && combinacionValida; i++) {
-	            if (cartasDisponibles[indices[i]] == null) {
-	                combinacionValida = false;
-	            }
-	        }
+        boolean[] usados = new boolean[cartasMano.length];
+        Carta[] combinacionActual = new Carta[5];
 
-	        if (combinacionValida) {
-	            // Limpiar las cartas jugando actuales
-	            mano.descartar(new String[] { "0", "1", "2", "3", "4" }, mano.cantCartasJugando());
+        backtrack(cartasMano, 5, 0, usados, combinacionActual);
 
-	            // Agregar la combinación
-	            for (int i = 0; i < 5; i++) {
-	                mano.agregarCarta(cartasDisponibles[indices[i]]);
-	            }
+        return mejorManoGlobal;
+    }
 
-	            // Calcular puntaje
-	            NumeroGrande puntaje = mano.calcularPuntajeTotal();
+    private static void backtrack(Carta[] cartas, int k, int nivel, boolean[] usados, Carta[] combinacionActual) {
+        if (nivel == k) {
+            int puntaje = puntajeMano(combinacionActual);
+            if (puntaje > mejorPuntajeGlobal) {
+                mejorPuntajeGlobal = puntaje;
+                System.arraycopy(combinacionActual, 0, mejorManoGlobal, 0, k);
+            }
+            return;
+        }
 
-	            // Guardar si es mejor
-	            if (puntaje.comparar(mejorPuntaje) > 0) {
-	                mejorPuntaje = new NumeroGrande(puntaje.toString());
-	                for (int i = 0; i < 5; i++) {
-	                    mejorCombinacion[i] = cartasDisponibles[indices[i]];
-	                }
-	            }
-	        }
+        for (int i = 0; i < cartas.length; i++) {
+            if (!usados[i]) {
+                usados[i] = true;
+                combinacionActual[nivel] = cartas[i];
+                backtrack(cartas, k, nivel + 1, usados, combinacionActual);
+                usados[i] = false;
+            }
+        }
+    }
 
-	        // Generar siguiente combinación
-	        int t = 4;
-	        while (t >= 0 && indices[t] == 9 - 4 + t) {
-	            t--;
-	        }
-
-	        terminado = t < 0;
-
-	        if (!terminado) {
-	            indices[t]++;
-	            for (int j = t + 1; j < 5; j++) {
-	                indices[j] = indices[j - 1] + 1;
-	            }
-	        }
-	    }
-
-	    // Aplicar la mejor combinación final
-	    mano.descartar(new String[] { "0", "1", "2", "3", "4" }, mano.cantCartasJugando());
-	    for (int i = 0; i < 5; i++) {
-	        mano.agregarCarta(mejorCombinacion[i]);
-	    }
-
-	    return mejorCombinacion;
-	}
-
-}
+    private static int puntajeMano(Carta[] mano) {
+        int suma = 0;
+        for (Carta carta : mano) {
+            suma += carta.puntaje();
+        }
+        return suma;
+    }
+} 

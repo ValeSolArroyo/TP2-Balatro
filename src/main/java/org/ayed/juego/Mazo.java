@@ -2,7 +2,7 @@ package org.ayed.juego;
 
 public class Mazo {
 	private static final int CARTAS_MAZO = 52;
-	public static final int CARTAS_MANO = 9;
+	public static final int CARTAS_MANO = 10;
 	
 	private Carta[] mazo;
 	private int cantidadCartas;

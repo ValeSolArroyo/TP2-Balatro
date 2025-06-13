@@ -140,7 +140,9 @@ public class Menu{
         			break;
         		*/
         		case 7:
-        			trampaFuerzaBruta(numeroAleatorio);
+                    Trampa trampa = new Trampa();
+                    Carta[] cartasTrampa = trampa.mejorManoFuerzaBruta(mano.cartasEnMano());
+                    mostrarCartas(cartasTrampa);
         			break;
         		/*
         		case 8:
@@ -153,6 +155,14 @@ public class Menu{
             } 
         }while (opcion != 0);
 	}
+
+    public void mostrarCartas(Carta[] cartas){
+        System.out.println("[");
+        for (int i = 0; i < cartas.length ; i++) {
+            System.out.println(cartas[i].numero() + cartas[i].palo() + "\t" );
+        }
+        System.out.println("]");
+    }
 
 	/*public boolean perdio(int puntajeRonda, int ronda) {
 		boolean perdio = false;
