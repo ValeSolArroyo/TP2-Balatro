@@ -10,8 +10,7 @@ public class ColaPrioridad<T> {
     /**
      * Constructor de ColaPrioridad.
      *
-     * @param comparador Comparador a utilizar.
-     *                   No puede ser nulo.
+     * @param comparador 	Comparador a utilizar.
      * @throws ExcepcionColaPrioridad si el comparador es nulo.
      */
     public ColaPrioridad(Comparador<T> comparador) {
@@ -25,8 +24,7 @@ public class ColaPrioridad<T> {
     /**
      * Constructor de copia de ColaPrioridad.
      *
-     * @param colaPrioridad Cola a copiar.
-     *                      No puede ser nula.
+     * @param colaPrioridad 	Cola a copiar.
      * @throws ExcepcionColaPrioridad si la cola es nula.
      */
     public ColaPrioridad(ColaPrioridad<T> colaPrioridad) {
@@ -42,10 +40,7 @@ public class ColaPrioridad<T> {
     }
 
     /**
-     * Reordena el Heap para mantener el invariante.
-     * Desplaza datos hacia arriba, comparando el dato actual
-     * con su padre, hasta cumplir con el invariante.
-     * Inicia en el último dato del vector.
+     * Reordena el Heap para mantener el invariante, desplazando datos hacia arriba, comparando el dato actual con su padre, hasta cumplir con el invariante. Inicia en el último dato del vector.
      */
     private void heapificarHaciaArriba() {
         int hijo = datos.tamanio() - 1;
@@ -65,10 +60,7 @@ public class ColaPrioridad<T> {
     }
 
     /**
-     * Reordena el Heap para mantener el invariante.
-     * Desplaza datos hacia abajo, comparando el dato actual
-     * con el hijo con mayor prioridad, hasta cumplir con el
-     * invariante. Inicia en el primer dato del vector.
+     * Reordena el Heap para mantener el invariante, desplazando datos hacia abajo, comparando el dato actual con el hijo con mayor prioridad, hasta cumplir con el invariante. Inicia en el primer dato del vector.
      */
     private void heapificarHaciaAbajo() {
         int padre = 0; // Empieza desde la raíz
@@ -108,10 +100,9 @@ public class ColaPrioridad<T> {
     }
 
     /**
-     * Agrega el dato a la cola, manteniendo el invariante
-     * del Heap.
+     * Agrega el dato a la cola, manteniendo el invariante del Heap.
      *
-     * @param dato Dato a agregar.
+     * @param dato 	Dato a agregar.
      */
     public void agregar(T dato) {
         datos.agregar(dato);
@@ -119,10 +110,9 @@ public class ColaPrioridad<T> {
     }
 
     /**
-     * Elimina el siguiente dato de la cola (mayor prioridad),
-     * manteniendo el invariante del Heap.
+     * Elimina el siguiente dato de la cola, el de mayor prioridad, manteniendo el invariante del Heap.
      *
-     * @return el dato con mayor prioridad en la cola.
+     * @return El dato con mayor prioridad en la cola.
      * @throws ExcepcionColaPrioridad si la cola está vacía.
      */
     public T eliminar() {
@@ -141,9 +131,9 @@ public class ColaPrioridad<T> {
     }
 
     /**
-     * Obtiene el siguiente dato de la cola (mayor prioridad).
+     * Obtiene el siguiente dato de la cola, el de mayor prioridad.
      *
-     * @return el dato con mayor prioridad en la cola.
+     * @return El dato con mayor prioridad en la cola.
      * @throws ExcepcionColaPrioridad si la cola está vacía.
      */
     public T siguiente() {
@@ -156,7 +146,7 @@ public class ColaPrioridad<T> {
     /**
      * Obtiene el tamaño de la cola.
      *
-     * @return el tamaño de la cola.
+     * @return El tamaño de la cola.
      */
     public int tamanio() {
         return datos.tamanio();
@@ -172,9 +162,10 @@ public class ColaPrioridad<T> {
     }
 
     /**
+     * Indica un dato según el índice.
      * 
-     * @param indice
-     * @return el dato en el indice dado
+     * @param indice	Índice donde buscar el dato.
+     * @return El dato en el indice dado
      */
     public T elemento(int indice) {
         if (indice < 0 || indice >= datos.tamanio())

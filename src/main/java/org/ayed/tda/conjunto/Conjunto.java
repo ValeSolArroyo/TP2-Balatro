@@ -8,9 +8,8 @@ public class Conjunto<T> {
     /**
      * Constructor.
      *
-     * @param tamanio Cantidad de datos a guardar.
-     *                Debe ser positivo.
-     * @throws ExcepcionConjunto si el tamaño no es válido.
+     * @param tamanio 	Cantidad de datos a guardar.
+     * @throws ExcepcionConjunto si el tamaño no es válido, ya que deber ser un numero natural.
      */
     public Conjunto(int tamanio) {
         if (tamanio < 0) {
@@ -22,8 +21,8 @@ public class Conjunto<T> {
     /**
      * Constructor de copia de Conjunto.
      *
-     * @param conjunto Conjunto a copiar.
-     *                 No puede ser nulo.
+     * @param conjunto 	Conjunto a copiar.
+     * @throws ExcepcionConjunto si el conjunto es nulo.
      */
     public Conjunto(Conjunto<T> conjunto) {
         if (conjunto == null) {
@@ -33,11 +32,9 @@ public class Conjunto<T> {
     }
 
     /**
-     * Agrega un dato al conjunto.
-     * Si el dato ya existía, el conjunto
-     * queda en el mismo estado.
+     * Agrega un dato al conjunto. Si el dato ya existía, el conjunto queda en el mismo estado.
      *
-     * @param dato Dato a agregar.
+     * @param dato 	Dato a agregar.
      * @return true si se agregó el dato.
      */
     public boolean agregar(T dato) {
@@ -45,11 +42,9 @@ public class Conjunto<T> {
     }
 
     /**
-     * Elimina un dato del conjunto.
-     * Si el dato no existía, el conjunto
-     * queda en el mismo estado.
+     * Elimina un dato del conjunto. Si el dato no existía, el conjunto queda en el mismo estado.
      *
-     * @param dato Dato a eliminar.
+     * @param dato 	Dato a eliminar.
      * @return true si se eliminó el dato.
      */
     public boolean eliminar(T dato) {
@@ -59,7 +54,7 @@ public class Conjunto<T> {
     /**
      * Evalúa si el dato está en el conjunto.
      *
-     * @param dato Dato a evaluar.
+     * @param dato 	Dato a evaluar.
      * @return true si el dato está en el conjunto.
      */
     public boolean contiene(T dato) {
@@ -69,7 +64,7 @@ public class Conjunto<T> {
     /**
      * Obtiene el tamaño del conjunto.
      *
-     * @return el tamaño del conjunto.
+     * @return El tamaño del conjunto.
      */
     public int tamanio() {
         return datos.tamanio();

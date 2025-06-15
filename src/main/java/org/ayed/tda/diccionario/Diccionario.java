@@ -6,18 +6,10 @@ import org.ayed.tda.tupla.Tupla;
 import org.ayed.tda.vector.VectorEstatico;
 
 /**
- * Diccionario asociativo (clave, valor) que NO
- * mantiene necesariamente el orden de los datos.
- * Está implementado con un hash abierto.
+ * Diccionario asociativo (clave, valor) que NO mantiene necesariamente el orden de los datos. Está implementado con un hash abierto.
  *
- * @param <C> El tipo de dato de la clave.
- *            Este tipo debe implementar el método {@code equals}
- *            e, idealmente, el método {@code hashCode}.
- * @param <V> El tipo de dato del valor.
- *            Este tipo no necesita ser comparable obligatoriamente,
- *            pero puede ser útil para el usuario si se decide
- *            implementar métodos para consultar si un valor está
- *            en el diccionario.
+ * @param <C> El tipo de dato de la clave. Este tipo debe implementar el método {@code equals} e, idealmente, el método {@code hashCode}.
+ * @param <V> El tipo de dato del valor. Este tipo no necesita ser comparable obligatoriamente, pero puede ser útil para el usuario si se decide implementar métodos para consultar si un valor está en el diccionario.
  */
 public class Diccionario<C, V> {
     private VectorEstatico<Lista<Tupla<C, V>>> datos;
@@ -29,8 +21,8 @@ public class Diccionario<C, V> {
     /**
      * Función de hash. Obtiene el hash de la clave.
      *
-     * @param clave Clave a hashear.
-     * @return el hash.
+     * @param clave 	Clave a hashear.
+     * @return El hash.
      */
     private int hashear(C clave) {
         if (clave == null) {
@@ -43,22 +35,18 @@ public class Diccionario<C, V> {
     /**
      * Obtiene el índice de la tabla para la clave.
      *
-     * @param clave Clave a acceder.
-     * @return el índice de la clave.
+     * @param clave 	Clave a acceder.
+     * @return El índice de la clave.
      */
     private int obtenerIndice(C clave) {
         return hashear(clave) % tamanioTabla;
     }
 
     /**
-     * Calcula el tamaño de la tabla.
-     * Debe ser el primer número primo que permita guardar
-     * la cantidad de datos deseada, según el factor de
-     * carga a utilizar.
+     * Calcula el tamaño de la tabla. Debe ser el primer número primo que permita guardar la cantidad de datos deseada, según el factor de carga a utilizar.
      *
-     * @param tamanio Cantidad de datos a guardar.
-     *                Ya validado.
-     * @return el tamaño de la tabla.
+     * @param tamanio Cantidad de datos a guardar, lo cuales ya fueron validados.
+     * @return El tamaño de la tabla.
      */
     private int calcularTamanioTabla(int tamanio) {
         double tamanioTablaNoPrimoDecimal;
@@ -84,7 +72,8 @@ public class Diccionario<C, V> {
 
     /**
      * Verifica si un numero es primo o no.
-     * @param numero Numero a chequar si es perimo
+     * 
+     * @param numero 	Numero a chequar si es perimo
      * @return Devuelve true si el numero es primo y false sino.
      */
     private boolean esPrimo(int numero) {
@@ -109,7 +98,8 @@ public class Diccionario<C, V> {
 
     /**
      * Obtiene el numero primo superior mas cercano del numero que recibe por parametro.
-     * @param numero Numero no primo de referencia
+     * 
+     * @param numero 	Número no primo de referencia
      * @return Devuelve el primo superior mas cercano al numero recibido
      */
     private int primoSuperiorMasCercano(int numero) {
@@ -124,16 +114,11 @@ public class Diccionario<C, V> {
     /**
      * Constructor.
      * <p>
-     * NOTA: El tamaño de la tabla debe ser el primer número
-     * primo que permita guardar la cantidad de datos deseada,
-     * según el factor de carga a utilizar.
+     * NOTA: El tamaño de la tabla debe ser el primer número primo que permita guardar la cantidad de datos deseada, según el factor de carga a utilizar.
      *
-     * @param tamanio       Cantidad de datos a guardar.
-     *                      Debe ser positivo.
-     * @param factorDeCarga Factor de carga a utilizar.
-     *                      Debe estar entre 0 y 1.
-     * @throws ExcepcionDiccionario si el tamaño o el factor
-     *                              de carga no es válido.
+     * @param tamanio       	Cantidad de datos a guardar.
+     * @param factorDeCarga 	Factor de carga a utilizar.
+     * @throws ExcepcionDiccionario si el tamaño es negativo o 0, o si el factor de carga no se encuentra entre 0 y 1.
      */
     public Diccionario(int tamanio, double factorDeCarga) {
         if (tamanio < 0) {
@@ -154,9 +139,8 @@ public class Diccionario<C, V> {
     /**
      * Constructor. Usa el factor de carga por defecto.
      *
-     * @param tamanio Cantidad de datos a guardar.
-     *                Debe ser positivo.
-     * @throws ExcepcionDiccionario si el tamaño no es válido.
+     * @param tamanio 	Cantidad de datos a guardar.
+     * @throws ExcepcionDiccionario si el tamaño no es un número natural.
      */
     public Diccionario(int tamanio) {
         if (tamanio < 0) {
@@ -174,8 +158,7 @@ public class Diccionario<C, V> {
     /**
      * Constructor de copia de Diccionario.
      *
-     * @param diccionario Diccionario a copiar.
-     *                    No puede ser nulo.
+     * @param diccionario 	Diccionario a copiar.
      * @throws ExcepcionDiccionario si el diccionario es nulo.
      */
     public Diccionario(Diccionario<C, V> diccionario) {
@@ -193,14 +176,11 @@ public class Diccionario<C, V> {
     }
 
     /**
-     * Agrega un mapeo {clave, valor} al diccionario.
-     * Si ya existía la clave en el diccionario, reemplaza
-     * el valor anterior y lo devuelve.
+     * Agrega un mapeo {clave, valor} al diccionario. Si ya existía la clave en el diccionario, reemplaza el valor anterior y lo devuelve.
      *
-     * @param clave Clave a agregar.
-     * @param valor Valor a agregar.
-     * @return el valor anterior. Si no había un valor
-     * anterior, devuelve null.
+     * @param clave 	Clave a agregar.
+     * @param valor 	Valor a agregar.
+     * @return El valor anterior. Si no había un valor anterior, devuelve null.
      */
     public V agregar(C clave, V valor) {
         boolean insertado = false;
@@ -228,16 +208,12 @@ public class Diccionario<C, V> {
     }
 
     /**
-     * Elimina un mapeo {clave, valor} del diccionario,
-     * si existe. Si no existe, el diccionario queda en
-     * el mismo estado.
+     * Elimina un mapeo {clave, valor} del diccionario, si existe. Si no existe, el diccionario queda en el mismo estado.
      * <p>
-     * NOTA: Para eliminar nodos interiores, se utiliza
-     * el sucesor inmediato.
+     * NOTA: Para eliminar nodos interiores, se utiliza el sucesor inmediato.
      *
-     * @param clave Clave a eliminar.
-     * @return el valor eliminado. Si no se eliminó
-     * un valor, devuelve null.
+     * @param clave 	Clave a eliminar.
+     * @return El valor eliminado. Si no se eliminó un valor, devuelve null.
      */
     public V eliminar(C clave) {
         boolean eliminado = false;
@@ -260,12 +236,10 @@ public class Diccionario<C, V> {
     }
 
     /**
-     * Obtiene un mapeo {clave, valor} del diccionario,
-     * si existe.
+     * Obtiene un mapeo {clave, valor} del diccionario, si existe.
      *
-     * @param clave Clave a buscar.
-     * @return el valor buscado. Si no existe, devuelve
-     * null.
+     * @param clave 	Clave a buscar.
+     * @return El valor buscado. Si no existe, devuelve null.
      */
     public V obtenerValor(C clave) {
         boolean encontrado = false;
@@ -288,7 +262,7 @@ public class Diccionario<C, V> {
     /**
      * Obtiene el tamaño del diccionario.
      *
-     * @return el tamaño del diccionario.
+     * @return El tamaño del diccionario.
      */
     public int tamanio() {
         return cantidadDatos;
@@ -304,11 +278,9 @@ public class Diccionario<C, V> {
     }
 
     /**
-     * Obtiene una lista de todos los valores.
-     * Este método es para testear el TDA, no
-     * utilizar en el proyecto.
+     * Obtiene una lista de todos los valores. Este método es para testear el TDA, no utilizar en el proyecto.
      *
-     * @return los valores.
+     * @return Los valores.
      */
     public Lista<V> valores() {
         Lista<V> valores = new Lista<>();

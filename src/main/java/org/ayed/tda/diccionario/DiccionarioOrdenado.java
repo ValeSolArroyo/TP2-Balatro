@@ -6,18 +6,10 @@ import org.ayed.tda.lista.Lista;
 import org.ayed.tda.tupla.Tupla;
 
 /**
- * Diccionario asociativo (clave, valor) que mantiene
- * el orden de los datos en base a su clave y al
- * comparador utilizado. Está implementado con un
- * árbol binario de búsqueda no balanceado.
+ * Diccionario asociativo (clave, valor) que mantiene el orden de los datos en base a su clave y al comparador utilizado. Está implementado con un árbol binario de búsqueda no balanceado.
  *
- * @param <C> El tipo de dato de la clave.
- *            Este tipo debe ser comparable.
- * @param <V> El tipo de dato del valor.
- *            Este tipo no necesita ser comparable obligatoriamente,
- *            pero puede ser útil para el usuario si se decide
- *            implementar métodos para consultar si un valor está
- *            en el diccionario.
+ * @param <C> El tipo de dato de la clave. Este tipo debe ser comparable.
+ * @param <V> El tipo de dato del valor. Este tipo no necesita ser comparable obligatoriamente, pero puede ser útil para el usuario si se decide implementar métodos para consultar si un valor está en el diccionario.
  */
 public class DiccionarioOrdenado<C, V> {
     private Nodo<C, V> raiz;
@@ -27,8 +19,7 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Constructor.
      *
-     * @param comparador Comparador a utilizar.
-     *                   No puede ser nulo.
+     * @param comparador 	Comparador a utilizar.
      * @throws ExcepcionDiccionario si el comparador es nulo.
      */
     public DiccionarioOrdenado(Comparador<C> comparador) {
@@ -45,8 +36,7 @@ public class DiccionarioOrdenado<C, V> {
      * <p>
      * TIP: Implementar un método que clone un subárbol.
      *
-     * @param diccionarioOrdenado Diccionario a copiar.
-     *                            No puede ser nulo.
+     * @param diccionarioOrdenado 	Diccionario a copiar.
      * @throws ExcepcionDiccionario si el diccionario es nulo.
      */
     public DiccionarioOrdenado(DiccionarioOrdenado<C, V> diccionarioOrdenado) {
@@ -61,9 +51,9 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Copia un subárbol a partir de un nodo dado.
      *
-     * @param nodo  Nodo inicial del subárbol.
-     * @param padre Nodo padre del nuevo nodo.
-     * @return el nuevo nodo copiado.
+     * @param nodo  	Nodo inicial del subárbol.
+     * @param padre 	Nodo padre del nuevo nodo.
+     * @return El nuevo nodo copiado.
      */
     private Nodo<C, V> copiarSubarbol(Nodo<C, V> nodo, Nodo<C, V> padre) {
         if (nodo == null) {
@@ -78,8 +68,8 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Obtiene el sucesor inmediato del nodo.
      *
-     * @param nodo Nodo inicial.
-     * @return el sucesor inmediato.
+     * @param nodo 	Nodo inicial.
+     * @return El sucesor inmediato.
      */
     private Nodo<C, V> obtenerSucesorInmediato(Nodo<C, V> nodo) {
         if (nodo == null)
@@ -92,14 +82,11 @@ public class DiccionarioOrdenado<C, V> {
     }
 
     /**
-     * Agrega un mapeo {clave, valor} al diccionario.
-     * Si ya existía la clave en el diccionario, reemplaza
-     * el valor anterior y lo devuelve.
+     * Agrega un mapeo {clave, valor} al diccionario. Si ya existía la clave en el diccionario, reemplaza el valor anterior y lo devuelve.
      *
-     * @param clave Clave a agregar.
-     * @param valor Valor a agregar.
-     * @return el valor anterior. Si no había un valor
-     *         anterior, devuelve null.
+     * @param clave 	Clave a agregar.
+     * @param valor 	Valor a agregar.
+     * @return El valor anterior. Si no había un valor anterior, devuelve null.
      */
     public V agregar(C clave, V valor) {
         if (clave == null) {
@@ -143,16 +130,12 @@ public class DiccionarioOrdenado<C, V> {
     }
 
     /**
-     * Elimina un mapeo {clave, valor} del diccionario,
-     * si existe. Si no existe, el diccionario queda en
-     * el mismo estado.
+     * Elimina un mapeo {clave, valor} del diccionario, si existe. Si no existe, el diccionario queda en el mismo estado.
      * <p>
-     * NOTA: Para eliminar nodos interiores, se utiliza
-     * el sucesor inmediato.
+     * NOTA: Para eliminar nodos interiores, se utiliza el sucesor inmediato.
      *
-     * @param clave Clave a eliminar.
-     * @return el valor eliminado. Si no se eliminó
-     *         un valor, devuelve null.
+     * @param clave 	Clave a eliminar.
+     * @return El valor eliminado. Si no se eliminó un valor, devuelve null.
      */
     public V eliminar(C clave) {
         if (clave == null) {
@@ -227,12 +210,10 @@ public class DiccionarioOrdenado<C, V> {
     }
 
     /**
-     * Obtiene un mapeo {clave, valor} del diccionario,
-     * si existe.
+     * Obtiene un mapeo {clave, valor} del diccionario, si existe.
      *
-     * @param clave Clave a buscar.
-     * @return el valor buscado. Si no existe, devuelve
-     *         null.
+     * @param clave 	Clave a buscar.
+     * @return El valor buscado. Si no existe, devuelve null.
      */
     public V obtenerValor(C clave) {
         if (clave == null) {
@@ -256,7 +237,7 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Devuelve el recorrido inorder del árbol.
      *
-     * @return el recorrido.
+     * @return El recorrido.
      */
     public Lista<Tupla<C, V>> inorder() {
         Lista<Tupla<C, V>> recorrido = new Lista<>();
@@ -267,8 +248,8 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Método recursivo para realizar el recorrido inorder.
      *
-     * @param nodo      Nodo actual.
-     * @param recorrido Lista donde se almacenan las tuplas (clave, valor).
+     * @param nodo      	Nodo actual.
+     * @param recorrido 	Lista donde se almacenan las tuplas (clave, valor).
      */
     private void inorderRecursivo(Nodo<C, V> nodo, Lista<Tupla<C, V>> recorrido) {
         if (nodo != null) {
@@ -281,7 +262,7 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Devuelve el recorrido preorder del árbol.
      *
-     * @return el recorrido.
+     * @return El recorrido.
      */
     public Lista<Tupla<C, V>> preorder() {
         Lista<Tupla<C, V>> recorrido = new Lista<>();
@@ -292,8 +273,8 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Método recursivo para realizar el recorrido preorder.
      *
-     * @param nodo      Nodo actual.
-     * @param recorrido Lista donde se almacenan las tuplas (clave, valor).
+     * @param nodo      	Nodo actual.
+     * @param recorrido 	Lista donde se almacenan las tuplas (clave, valor).
      */
     private void preorderRecursivo(Nodo<C, V> nodo, Lista<Tupla<C, V>> recorrido) {
         if (nodo != null) {
@@ -306,7 +287,7 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Devuelve el recorrido postorder del árbol.
      *
-     * @return el recorrido.
+     * @return El recorrido.
      */
     public Lista<Tupla<C, V>> postorder() {
         Lista<Tupla<C, V>> recorrido = new Lista<>();
@@ -317,8 +298,8 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Método recursivo para realizar el recorrido postorder.
      *
-     * @param nodo      Nodo actual.
-     * @param recorrido Lista donde se almacenan las tuplas (clave, valor).
+     * @param nodo      	Nodo actual.
+     * @param recorrido 	Lista donde se almacenan las tuplas (clave, valor).
      */
     private void postorderRecursivo(Nodo<C, V> nodo, Lista<Tupla<C, V>> recorrido) {
         if (nodo != null) {
@@ -331,7 +312,7 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Devuelve el recorrido en ancho del árbol.
      *
-     * @return el recorrido.
+     * @return El recorrido.
      */
     public Lista<Tupla<C, V>> ancho() {
         Lista<Tupla<C, V>> recorrido = new Lista<>();
@@ -359,7 +340,7 @@ public class DiccionarioOrdenado<C, V> {
     /**
      * Obtiene el tamaño del diccionario.
      *
-     * @return el tamaño del diccionario.
+     * @return El tamaño del diccionario.
      */
     public int tamanio() {
         return cantidadDatos;

@@ -9,7 +9,7 @@ public class ConjuntoOrdenado<T> {
     /**
      * Constructor.
      *
-     * @param comparador Comparador a utilizar.
+     * @param comparador 	Comparador a utilizar.
      */
     public ConjuntoOrdenado(Comparador<T> comparador) {
         datos = new DiccionarioOrdenado<>(comparador);
@@ -19,7 +19,7 @@ public class ConjuntoOrdenado<T> {
      * Constructor de copia de ConjuntoOrdenado.
      *
      * @param conjuntoOrdenado Conjunto a copiar.
-     *                         No puede ser nulo.
+     * @throws ExcepcionConjunto si el conjuntoOrdenado es nulo.
      */
     public ConjuntoOrdenado(ConjuntoOrdenado<T> conjuntoOrdenado) {
         if (conjuntoOrdenado == null) {
@@ -29,11 +29,9 @@ public class ConjuntoOrdenado<T> {
     }
 
     /**
-     * Agrega un dato al conjunto.
-     * Si el dato ya existía, el conjunto
-     * queda en el mismo estado.
+     * Agrega un dato al conjunto. Si el dato ya existía, el conjunto queda en el mismo estado.
      *
-     * @param dato Dato a agregar.
+     * @param dato 	Dato a agregar.
      * @return true si se agregó el dato.
      */
     public boolean agregar(T dato) {
@@ -41,11 +39,9 @@ public class ConjuntoOrdenado<T> {
     }
 
     /**
-     * Elimina un dato del conjunto.
-     * Si el dato no existía, el conjunto
-     * queda en el mismo estado.
+     * Elimina un dato del conjunto. Si el dato no existía, el conjunto queda en el mismo estado.
      *
-     * @param dato Dato a eliminar.
+     * @param dato 	Dato a eliminar.
      * @return true si se eliminó el dato.
      */
     public boolean eliminar(T dato) {
@@ -55,7 +51,7 @@ public class ConjuntoOrdenado<T> {
     /**
      * Evalúa si el dato está en el conjunto.
      *
-     * @param dato Dato a evaluar.
+     * @param dato 	Dato a evaluar.
      * @return true si el dato está en el conjunto.
      */
     public boolean contiene(T dato) {
@@ -65,7 +61,7 @@ public class ConjuntoOrdenado<T> {
     /**
      * Obtiene el tamaño del conjunto.
      *
-     * @return el tamaño del conjunto.
+     * @return El tamaño del conjunto.
      */
     public int tamanio() {
         return datos.tamanio();

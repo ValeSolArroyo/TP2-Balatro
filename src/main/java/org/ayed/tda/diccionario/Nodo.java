@@ -30,9 +30,9 @@ class Nodo<C, V> {
     /**
      * Constructor de Nodo.
      *
-     * @param clave Clave del nodo.
-     * @param valor Valor del nodo.
-     * @param padre Nodo padre.
+     * @param clave 	Clave del nodo.
+     * @param valor 	Valor del nodo.
+     * @param padre 	Nodo padre.
      */
     public Nodo(C clave, V valor, Nodo<C, V> padre) {
         this(clave, valor, padre, null, null);
@@ -41,8 +41,8 @@ class Nodo<C, V> {
     /**
      * Constructor de Nodo.
      *
-     * @param clave Clave del nodo.
-     * @param valor Valor del nodo.
+     * @param clave 	Clave del nodo.
+     * @param valor 	Valor del nodo.
      */
     public Nodo(C clave, V valor) {
         this(clave, valor, null);
