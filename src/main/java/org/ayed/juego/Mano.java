@@ -109,8 +109,14 @@ public class Mano {
         NumeroGrande puntajeCartas = puntajeCartas();
         NumeroGrande puntajeComodines = puntajeJokers();
         puntajeTotal = puntajeTotal.sumar(puntajeCartas);
-        puntajeTotal = puntajeTotal.multiplicar(puntajeComodines);
-        return puntajeTotal;
+    
+        if(jokersJugando == 0){
+            return puntajeTotal;
+        }    
+        else{
+            puntajeTotal = puntajeTotal.multiplicar(puntajeComodines);
+            return puntajeTotal;
+        }
     }
 
     /**
@@ -363,8 +369,9 @@ public class Mano {
      * Muestra el puntaje total alcanzado en esta mano.
      */
     public void mostrarPuntajeTotal() {
+        calcularPuntajeTotal();
         System.out.print("Tu puntaje alcanzado en esta mano es:");
-        // puntajeTotal.mostrar(); // hay que implementar mostrar en NumeroGrande
+        System.out.println(puntajeTotal.toString()); // hay que implementar mostrar en NumeroGrande
     }
 
     /**
