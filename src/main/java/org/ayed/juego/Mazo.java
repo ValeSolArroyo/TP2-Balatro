@@ -131,4 +131,51 @@ public class Mazo {
 
         return sinergias;
     }
+    
+    /**
+     * Busca una carta específica en el mazo.
+     * 
+     * @param objetivo Carta a buscar.
+     * @return Índice de la carta en el mazo, o -1 si no se encuentra.
+     */
+    public static int buscarCartaEnMazo(Mazo mazo, Carta objetivo) {
+        for (int i = 0; i < 52; i++) {
+            if (mazo.getCarta(i).mismaCarta(objetivo)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    /**
+     * Obtiene una carta específica del mazo por su índice.
+     * 
+     * @param i Índice de la carta a obtener.
+     * @return Carta en el índice especificado.
+     */
+    public Carta getCarta(int i) {
+        return mazo[i];
+    }
+
+    /**
+     * Construye una matriz de sinergías de 10x10 entre las cartas de una mano de 10 cartas.
+     * 
+     * @param cartas 	Arreglo de 10 cartas.
+     * @param matriz52 	Matriz de sinergías de 52x52.
+     * @param mazo 		Mazo del que se obtienen las cartas.
+     * @return Matriz de sinergías de 10x10.
+     */
+    public static int[][] construirMatriz10(Carta[] cartas, int[][] matriz52, Mazo mazo) {
+        int[][] matriz10 = new int[10][10];
+
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 10; j++) {
+                int idxI = Mazo.buscarCartaEnMazo(mazo, cartas[i]);
+                int idxJ = Mazo.buscarCartaEnMazo(mazo, cartas[j]);
+                matriz10[i][j] = matriz52[idxI][idxJ];
+            }
+        }
+
+        return matriz10;
+    }
 }

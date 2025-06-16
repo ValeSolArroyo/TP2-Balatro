@@ -11,10 +11,10 @@ public class PruebaCarta {
         Carta carta4 = new Carta(7, '♠');  // 7 de picas
 
         // Probar sinergia entre distintas combinaciones
-        System.out.println("Sinergia entre carta1 y carta2: " + carta1.sinergia(carta2));
-        System.out.println("Sinergia entre carta1 y carta3: " + carta1.sinergia(carta3));
-        System.out.println("Sinergia entre carta1 y carta4: " + carta1.sinergia(carta4));
-        System.out.println("Sinergia entre carta3 y carta4: " + carta3.sinergia(carta4));
+        System.out.println("Sinergia entre carta1 y carta2: " + carta1.sinergia(carta2, 0));
+        System.out.println("Sinergia entre carta1 y carta3: " + carta1.sinergia(carta3, 0));
+        System.out.println("Sinergia entre carta1 y carta4: " + carta1.sinergia(carta4, 0));
+        System.out.println("Sinergia entre carta3 y carta4: " + carta3.sinergia(carta4, 0));
 
         // Mostrar detalles de las cartas
         System.out.println("\nDetalles de las cartas:");
@@ -25,6 +25,6 @@ public class PruebaCarta {
     }
 
     private static void imprimirCarta(String nombre, Carta carta) {
-        System.out.println(nombre + " - Número: " + carta.numero() + ", Palo: " + carta.palo() + ", Valor: " + carta.valor());
+        System.out.println(nombre + " - Número: " + carta.numero() + ", Palo: " + carta.palo() + ", Valor: " + carta.puntaje());
     }
 }

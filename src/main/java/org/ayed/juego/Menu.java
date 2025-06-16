@@ -147,8 +147,7 @@ public class Menu {
                     break; */
 
                 case 7:
-                    Trampa trampa = new Trampa();
-                    Carta[] cartasTrampa = trampa.mejorManoFuerzaBruta(mano.cartasEnMano());
+                    Carta[] cartasTrampa = Trampa.fuerzaBrutaConSinergia(mano.cartasEnMano(), grafoSinergia, mazo);
                     mano.setterCartasTrampa(cartasTrampa);
                     mano.mostrarCartasJugando();
                     break;
