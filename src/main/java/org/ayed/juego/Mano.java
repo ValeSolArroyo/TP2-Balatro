@@ -108,8 +108,8 @@ public class Mano {
     public NumeroGrande calcularPuntajeTotal() {
         NumeroGrande puntajeCartas = puntajeCartas();
         NumeroGrande puntajeComodines = puntajeJokers();
-        puntajeTotal.sumar(puntajeCartas);
-        puntajeTotal.multiplicar(puntajeComodines);
+        puntajeTotal = puntajeTotal.sumar(puntajeCartas);
+        puntajeTotal = puntajeTotal.multiplicar(puntajeComodines);
         return puntajeTotal;
     }
 
@@ -376,4 +376,12 @@ public class Mano {
         cartasJugando = mejoreCartas;
         cantCartasJugando = MAX_CARTAS_JUGANDO;
     }
+
+    public Carta obtenerCartaJugando(int posicion) {
+    if (posicion < 0 || posicion >= cantCartasJugando) {
+        throw new IllegalArgumentException("Posición inválida en cartas jugando");
+    }
+    return cartasJugando[posicion];
+}
+
 }
