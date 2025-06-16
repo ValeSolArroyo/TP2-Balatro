@@ -138,23 +138,13 @@ public class Mazo {
      * @param objetivo Carta a buscar.
      * @return Índice de la carta en el mazo, o -1 si no se encuentra.
      */
-    public static int buscarCartaEnMazo(Mazo mazo, Carta objetivo) {
+    public int buscarCarta(Carta objetivo) {
         for (int i = 0; i < 52; i++) {
-            if (mazo.getCarta(i).mismaCarta(objetivo)) {
+            if (mazo[i].mismaCarta(objetivo)) {
                 return i;
             }
         }
         return -1;
-    }
-    
-    /**
-     * Obtiene una carta específica del mazo por su índice.
-     * 
-     * @param i Índice de la carta a obtener.
-     * @return Carta en el índice especificado.
-     */
-    public Carta getCarta(int i) {
-        return mazo[i];
     }
 
     /**
@@ -170,8 +160,8 @@ public class Mazo {
 
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
-                int idxI = Mazo.buscarCartaEnMazo(mazo, cartas[i]);
-                int idxJ = Mazo.buscarCartaEnMazo(mazo, cartas[j]);
+                int idxI = mazo.buscarCarta(cartas[i]);
+                int idxJ = mazo.buscarCarta(cartas[j]);
                 matriz10[i][j] = matriz52[idxI][idxJ];
             }
         }

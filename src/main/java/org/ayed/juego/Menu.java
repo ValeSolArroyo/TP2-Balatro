@@ -142,13 +142,15 @@ public class Menu {
                     mano.mostrarCartasJugando();
                     return; // Termina el menú de mano para volver al menú principal
 
-                /* case 6:
-                    // trampaGreedy;
-                    break; */
+                case 6:
+                    Carta[] cartasGreedy = Trampa.mejorManoGreedy(mano.cartasEnMano(), grafoSinergia, mazo);
+                    mano.setterCartasTrampa(cartasGreedy);
+                    mano.mostrarCartasJugando();
+                    break;
 
                 case 7:
-                    Carta[] cartasTrampa = Trampa.fuerzaBrutaConSinergia(mano.cartasEnMano(), grafoSinergia, mazo);
-                    mano.setterCartasTrampa(cartasTrampa);
+                    Carta[] cartasFuerzaBruta = Trampa.fuerzaBrutaConSinergia(mano.cartasEnMano(), grafoSinergia, mazo);
+                    mano.setterCartasTrampa(cartasFuerzaBruta);
                     mano.mostrarCartasJugando();
                     break;
 

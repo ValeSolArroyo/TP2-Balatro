@@ -14,13 +14,13 @@ public class Trampa {
      * fuerza bruta.
      *
      * @param cartasMano   Arreglo de 10 cartas disponibles.
-     * @param matrizGlobal Matriz 52x52 de sinergias.
+     * @param grafoSinergia Matriz 52x52 de sinergias.
      * @param mazo         El mazo original (para buscar indices).
      * @return Arreglo con las 5 cartas que generan el mejor puntaje.
      * @throws IllegalArgumentException Si el arreglo no contiene exactamente 10 cartas.
      */
-    public static Carta[] fuerzaBrutaConSinergia(Carta[] cartasMano, int[][] matrizGlobal, Mazo mazo) {
-        int[][] matriz10 = Mazo.construirMatriz10(cartasMano, matrizGlobal, mazo);
+    public static Carta[] fuerzaBrutaConSinergia(Carta[] cartasMano, int[][] grafoSinergia, Mazo mazo) {
+        int[][] matriz10 = Mazo.construirMatriz10(cartasMano, grafoSinergia, mazo);
         return mejorManoFuerzaBruta(cartasMano, matriz10);
     }
 
@@ -104,6 +104,56 @@ public class Trampa {
         return -1;
     }
 
+    // Algoritmo Greedy
+    public static Carta[] mejorManoGreedy(Carta[] cartasMano, int[][] grafoSinergia, Mazo mazo) {
+        int[][] matriz10 = Mazo.construirMatriz10(cartasMano, grafoSinergia, mazo);
+        boolean[] usados = new boolean[10];
+        Carta[] seleccionadas = new Carta[5];
+        int seleccionadasCount = 0;
+
+        // 1. Elegir la carta con mayor sinergia total
+        int mejorIndice = -1;
+        int mejorValor = -1;
+        for (int i = 0; i < 10; i++) {
+            int total = cartasMano[i].puntaje(); // Puntaje base de la carta
+            for (int j = 0; j < 10; j++) {
+                if (i != j) total += matriz10[i][j];
+            }
+            if (total > mejorValor) {
+                mejorValor = total;
+                mejorIndice = i;
+            }
+        }
+
+        seleccionadas[seleccionadasCount++] = cartasMano[mejorIndice];
+        usados[mejorIndice] = true;
+
+        // 2. Elegir las 4 cartas restantes
+        while (seleccionadasCount < 5) {
+            int mejorSigIndice = -1;
+            int mejorSinergia = -1;
+
+            for (int i = 0; i < 10; i++) {
+                if (!usados[i]) {
+                    int puntajeTotal = cartasMano[i].puntaje();
+                    for (int j = 0; j < 10; j++) {
+                        if (usados[j]) {
+                            puntajeTotal += matriz10[i][j];
+                        }
+                    }
+                    if (puntajeTotal > mejorSinergia) {
+                        mejorSinergia = puntajeTotal;
+                        mejorSigIndice = i;
+                    }
+                }
+            }
+
+            seleccionadas[seleccionadasCount++] = cartasMano[mejorSigIndice];
+            usados[mejorSigIndice] = true;
+        }
+
+        return seleccionadas;
+    }
     
     // Algoritmo Generativo
     /**
