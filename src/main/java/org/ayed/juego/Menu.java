@@ -23,7 +23,7 @@ public class Menu {
         this.numeroAleatorio = (int) (Math.random() * 6);
         this.mazo = new Mazo();
         this.grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
-        this.mano = new Mano(mazo.repartirMano());
+        this.mano = new Mano(mazo.repartir(10));
         this.nombre = null;
         this.ronda = 0;
         // this.puntajeObjetivo = new NumeroGrande("250");
@@ -78,6 +78,7 @@ public class Menu {
      */
     public void menuMano() {
         int opcion;
+        mazo.mostrarCartas();
         do {
             System.out.println("\n--- MENÚ Ronda ---");
             System.out.println("1. Agregar una carta.");
@@ -89,7 +90,7 @@ public class Menu {
             System.out.println("7. Hacer trampa por Fuerza bruta.");
             System.out.println("8. Hacer trampa por generativo.");
             System.out.println("0. Volver al menú principal.");
-            System.out.print("Elija una opción: ");
+            System.out.println("Elija una opción: ");
 
             mano.mostrarCartasMano();
             mano.mostrarCartasJugando();
@@ -119,7 +120,7 @@ public class Menu {
                     break;
 
                 case 3:
-                    System.out.println("Ingresa los nombres de los jokers a usar, separados por coma (ej: J1,J2): ");
+                    System.out.println("Ingresa los nombres de los jokers a usar, separados por coma (ej: Balloon,Baseball Card): ");
                     entrada = scanner.nextLine();
                     String[] jokersAUsar = entrada.split(",");
                     int cantidad = jokersAUsar.length;
@@ -127,7 +128,7 @@ public class Menu {
                     break;
 
                 case 4:
-                    System.out.println("Ingresa los nombres de los jokers a descartar, separados por coma (ej: J1,J2): ");
+                    System.out.println("Ingresa los nombres de los jokers a descartar, separados por coma (ej: Balloon,Baseball Card): ");
                     entrada = scanner.nextLine();
                     String[] jokersADescartar = entrada.split(",");
                     cantidad = jokersADescartar.length;
@@ -154,11 +155,14 @@ public class Menu {
                     mano.mostrarCartasJugando();
                     break;
 
-                /* case 8:
-                    System.out.println("Ingrese la cantidad de manos que quiere hacer competir para obtener la mejor:");
-                    int cantmanos = scanner.nextInt();
-                    trampaAlgoritmoGenerativo(cantmanos);
-                    break; */
+                case 8:
+                    Mano manoTrampa = Trampa.algoritmoGenerativo(3);
+                    mazo.actualizarConTrampa(manoTrampa.cartasEnMano(), mano.cartasEnMano());
+                    mano = manoTrampa;
+                    System.out.println("Cartas en mano con trampa de algo generativo");
+                    mano.mostrarCartasMano();
+                    mazo.mostrarCartas();
+
 
                 case 0:
                     return; // Salir del menú mano

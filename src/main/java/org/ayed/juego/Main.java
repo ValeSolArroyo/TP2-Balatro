@@ -1,3 +1,4 @@
+
 package org.ayed.juego;
 
 
@@ -7,3 +8,4 @@ public class Main {
         menu.menuMain();
     }
 }
+

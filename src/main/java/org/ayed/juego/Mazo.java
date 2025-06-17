@@ -1,5 +1,9 @@
 package org.ayed.juego;
 
+import java.util.Set;
+
+import org.ayed.tda.lista.Lista;
+
 public class Mazo {
     private static final int CARTAS_MAZO = 52;
     public static final int CARTAS_MANO = 10;
@@ -81,31 +85,16 @@ public class Mazo {
         }
     }
 
-    /**
-     * Reparte una mano de 10 cartas.
-     * 
-     * @return Arreglo con las 10 cartas de la mano.
-     */
-    public Carta[] repartirMano() {
-        Carta[] mano = new Carta[CARTAS_MANO];
-
-        for (int i = 0; i < CARTAS_MANO; i++) {
-            mano[i] = mazo[cantidadCartas - 1];
-            cantidadCartas--;
-        }
-
-        return mano;
-    }
 
     /**
      * Reparte una cantidad específica de cartas desde el mazo.
      * 
-     * @param cantmazo 	Cantidad de cartas a repartir.
+     * @param cantMazo 	Cantidad de cartas a repartir.
      * @return Arreglo con las cartas repartidas.
      */
-    public Carta[] repartir(int cantmazo) {
-        Carta[] mano = new Carta[cantmazo];
-        for (int i = 0; i < cantmazo; i++) {
+    public Carta[] repartir(int cantMazo) {
+        Carta[] mano = new Carta[cantMazo];
+        for (int i = 0; i < cantMazo; i++) {
             mano[i] = mazo[cantidadCartas - 1];
             cantidadCartas--;
         }
@@ -168,4 +157,89 @@ public class Mazo {
 
         return matriz10;
     }
-}
+
+    public void mostrarCartas(){
+        System.out.println("Cartas del Mazo");
+        for(int i = 0; i < cantidadCartas; i ++){
+            if(i == 0)
+                System.out.print("{ " + mazo[i].numero() +"" + mazo[i].palo() + ",");
+            else if (i == cantidadCartas - 1)
+                System.out.print(" " + mazo[i].numero() +"" + mazo[i].palo() + " }");
+            else 
+                System.out.print(" " + mazo[i].numero() +"" + mazo[i].palo() + ",");
+        }
+        System.out.println(" ");
+    }
+
+    /**
+     * Crea un nuevo mazo excluyendo las cartas dadas como parámetro.
+     *
+     * @param reparitidas Cartas que no deben estar en el mazo.
+     * @param reincorporadas Caratas que deben estar en el mazo.
+     * actualiza mazo con las cartas repartidas eliminadas de el, 
+     * y las repartidas inicialmente que no se pusieorn en la mano, reincorporadas
+     */
+    public void actualizarConTrampa(Carta[] repartidas, Carta[] reincorporadas) {
+        eliminarCartasDuplicadas(repartidas, reincorporadas);
+        reemplazarCartasRepartidas(repartidas, reincorporadas);
+    }
+
+    /**
+     * Elimina de reincorporadas las cartas que también están en repartidas.
+     */
+    private void eliminarCartasDuplicadas(Carta[] repartidas, Carta[] reincorporadas) {
+        int i = 0;
+        while (i < reincorporadas.length) {
+            if (reincorporadas[i] != null && contieneCarta(repartidas, reincorporadas[i])) {
+                // Eliminar carta duplicada poniéndola como null
+                reincorporadas[i] = null;
+            }
+            i++;
+        }
+    }
+
+    /**
+     * Modifica el mazo eliminando cartas repartidas.
+     * Las reemplaza con cartas de reincorporadas si hay disponibles.
+     * Si se acaban las reincorporadas, reemplaza con cartas del final del mazo.
+     */
+    private void reemplazarCartasRepartidas(Carta[] repartidas, Carta[] reincorporadas) {
+        int i = 0;
+        int idxReincorporadas = 0;
+    
+        while (i < cantidadCartas) {
+            if (contieneCarta(repartidas, mazo[i])) {
+                if (idxReincorporadas < reincorporadas.length && reincorporadas[idxReincorporadas] != null) {
+                    // Reemplazar con carta de reincorporadas
+                    mazo[i] = reincorporadas[idxReincorporadas];
+                    reincorporadas[idxReincorporadas] = null; // Marcar como usada
+                    idxReincorporadas++;
+                } else {
+                    // Reemplazar con última carta del mazo
+                    cantidadCartas--;
+                    mazo[i] = mazo[cantidadCartas];
+                    continue; // Volver a revisar la posición actual
+                }
+            }
+            i++;
+        }
+    }
+
+        /**
+     * Verifica si una carta está presente en un arreglo.
+     */
+    private boolean contieneCarta(Carta[] arreglo, Carta carta) {
+        int i = 0;
+        while (i < arreglo.length) {
+            if (arreglo[i] != null && arreglo[i].mismaCarta(carta)) {
+                return true;
+            }
+            i++;
+        }
+        return false;
+    }
+
+
+
+    
+}  

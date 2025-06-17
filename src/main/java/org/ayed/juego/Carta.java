@@ -1,5 +1,7 @@
 package org.ayed.juego;
 
+import java.util.Objects;
+
 public class Carta {
     private static final char CORAZON = '♥';
     private static final char DIAMANTE = '♦';
@@ -117,5 +119,15 @@ public class Carta {
         sinergia += numeroAleatorio;
 
         return sinergia;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(numero, palo);
+    }
+
+    @Override
+    public String toString() {
+        return numero + " " + palo;
     }
 }

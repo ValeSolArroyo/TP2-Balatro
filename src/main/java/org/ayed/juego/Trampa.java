@@ -1,6 +1,9 @@
 package org.ayed.juego;
 
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
+
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
 public class Trampa {
@@ -154,49 +157,56 @@ public class Trampa {
 
         return seleccionadas;
     }
-    
+
     // Algoritmo Generativo
     /**
      * Genera una cantidad dada de manos aleatorias y devuelve la mejor según puntaje total.
      *
-     * @param cartasDisponibles 	Arreglo de 10 cartas disponibles.
-     * @param cantidadManos     	Cantidad de manos a generar.
+     * @param cantidadManos         Cantidad de manos a generar.
      * @return Mano con el mejor puntaje total, que implica el valor intrínseco sumado a la sinergía de las cartas.
      */
-    public Mano tramapaAlgoritmoGenerativo(Carta[] cartasDisponibles, int cantidadManos) {
+    public static Mano algoritmoGenerativo(int cantidadManos) {
+        Mazo mazoTrampa = new Mazo();
         Random rnd = new Random();
-        Mano mejorMano = null;
+
+        //Creo nueva mano aleatoria
+        Mano mejorMano = new Mano(mazoTrampa.repartir(10));
         NumeroGrande mejorPuntaje = new NumeroGrande("0");
+        mejorMano.setterCartasTrampa(seleccionarCartasAleatorias(mejorMano.cartasEnMano(), 5, rnd));
+        mejorPuntaje = mejorMano.calcularPuntajeTotal();
+        //PRINTS DE PRUEBA
+       /*  System.out.println("Puntaje mano aleatoria 0:" + " puntaje:" + mejorPuntaje.toString());
+        mejorMano.mostrarCartasMano();
+        mejorMano.mostrarCartasJugando(); */
 
-        for (int i = 0; i < cantidadManos; i++) {
-            // Seleccionar 5 cartas aleatorias sin repetición
-            Carta[] manoAleatoria = seleccionarCartasAleatorias(cartasDisponibles, 5, rnd);
+        for (int i = 0; i < cantidadManos - 1; i++) {
+            Mano manoTemporal = new Mano(mazoTrampa.repartir(10));
+            NumeroGrande puntajeTemporal = new NumeroGrande("0");
+            manoTemporal.setterCartasTrampa(seleccionarCartasAleatorias(manoTemporal.cartasEnMano(), 5, rnd));
+            puntajeTemporal = manoTemporal.calcularPuntajeTotal();
+            //PRINTS DE PRUEBA
+           /*  System.out.println("MOSTRAR vectores mano Aleatoria " +(i +1) + " puntaje:" + puntajeTemporal.toString());
+            manoTemporal.mostrarCartasMano();
+            manoTemporal.mostrarCartasJugando(); */
 
-            // Crear objeto Mano con esas cartas
-            Mano manoTemporal = new Mano(manoAleatoria);
-
-            // Calcular puntaje de esa mano
-            NumeroGrande puntaje = manoTemporal.calcularPuntajeTotal();
 
             // Verificar si es mejor que la mejor actual
-            if (puntaje.comparar(mejorPuntaje) > 0) {
-                mejorPuntaje = new NumeroGrande(puntaje.toString());
+            if (puntajeTemporal.comparar(mejorPuntaje) > 0) {
                 mejorMano = manoTemporal;
             }
         }
-
         return mejorMano;
     }
-
+    
     /**
      * Selecciona una cantidad de cartas al azar desde un conjunto sin repetir.
      *
-     * @param cartasDisponibles 	Arreglo de cartas de origen.
-     * @param cantidad          	Cantidad de cartas a seleccionar.
-     * @param random            	Objeto Random para aleatoriedad.
+     * @param cartasDisponibles     Arreglo de cartas de origen.
+     * @param cantidad              Cantidad de cartas a seleccionar.
+     * @param random                Objeto Random para aleatoriedad.
      * @return Arreglo con las cartas seleccionadas.
      */
-    private Carta[] seleccionarCartasAleatorias(Carta[] cartasDisponibles, int cantidad, Random random) {
+    private static Carta[] seleccionarCartasAleatorias(Carta[] cartasDisponibles, int cantidad, Random random) {
         Carta[] seleccionadas = new Carta[cantidad];
         boolean[] usadas = new boolean[cartasDisponibles.length];
         int seleccionCount = 0;
@@ -210,5 +220,5 @@ public class Trampa {
         }
 
         return seleccionadas;
-    }
+    } 
 }
