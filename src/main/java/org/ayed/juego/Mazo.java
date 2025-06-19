@@ -55,7 +55,7 @@ public class Mazo {
 
     /**
      * Genera un nuevo número aleatorio basado en una semilla.
-     * 
+     *
      * @return Número aleatorio.
      */
     private int siguienteRandom() {
@@ -65,9 +65,9 @@ public class Mazo {
 
     /**
      * Genera un número aleatorio en un rango.
-     * 
-     * @param min 	Valor mínimo.
-     * @param max 	Valor máximo.
+     *
+     * @param min   Valor mínimo.
+     * @param max   Valor máximo.
      * @return Número aleatorio en el rango.
      */
     private int numeroAleatorio(int min, int max) {
@@ -88,8 +88,8 @@ public class Mazo {
 
     /**
      * Reparte una cantidad específica de cartas desde el mazo.
-     * 
-     * @param cantMazo 	Cantidad de cartas a repartir.
+     *
+     * @param cantMazo  Cantidad de cartas a repartir.
      * @return Arreglo con las cartas repartidas.
      */
     public Carta[] repartir(int cantMazo) {
@@ -103,8 +103,8 @@ public class Mazo {
 
     /**
      * Calcula una matriz de sinergías entre todas las combinaciones posibles de dos cartas del mazo.
-     * 
-     * @param numeroAleatorio 	Valor aleatorio que influye en el cálculo de sinergia.
+     *
+     * @param numeroAleatorio   Valor aleatorio que influye en el cálculo de sinergia.
      * @return Matriz de sinergías de 52x52 entre todas las cartas del mazo.
      */
     public int[][] sinergiaEntreCartas(int numeroAleatorio) {
@@ -120,28 +120,33 @@ public class Mazo {
 
         return sinergias;
     }
-    
+
     /**
      * Busca una carta específica en el mazo.
-     * 
+     *
      * @param objetivo Carta a buscar.
      * @return Índice de la carta en el mazo, o -1 si no se encuentra.
      */
     public int buscarCarta(Carta objetivo) {
-        for (int i = 0; i < 52; i++) {
-            if (mazo[i].mismaCarta(objetivo)) {
-                return i;
-            }
+        int i = 0;
+        boolean encontrado = false;
+
+        while (i < 52 && !encontrado) {
+            if (mazo[i].mismaCarta(objetivo))
+                encontrado = true;
+            else
+                i++;
         }
-        return -1;
+
+        return encontrado ? i : -1;
     }
 
     /**
      * Construye una matriz de sinergías de 10x10 entre las cartas de una mano de 10 cartas.
-     * 
-     * @param cartas 	Arreglo de 10 cartas.
-     * @param matriz52 	Matriz de sinergías de 52x52.
-     * @param mazo 		Mazo del que se obtienen las cartas.
+     *
+     * @param cartas    Arreglo de 10 cartas.
+     * @param matriz52  Matriz de sinergías de 52x52.
+     * @param mazo     Mazo del que se obtienen las cartas.
      * @return Matriz de sinergías de 10x10.
      */
     public static int[][] construirMatriz10(Carta[] cartas, int[][] matriz52, Mazo mazo) {
@@ -165,7 +170,7 @@ public class Mazo {
                 System.out.print("{ " + mazo[i].numero() +"" + mazo[i].palo() + ",");
             else if (i == cantidadCartas - 1)
                 System.out.print(" " + mazo[i].numero() +"" + mazo[i].palo() + " }");
-            else 
+            else
                 System.out.print(" " + mazo[i].numero() +"" + mazo[i].palo() + ",");
         }
         System.out.println(" ");
@@ -176,7 +181,7 @@ public class Mazo {
      *
      * @param reparitidas Cartas que no deben estar en el mazo.
      * @param reincorporadas Caratas que deben estar en el mazo.
-     * actualiza mazo con las cartas repartidas eliminadas de el, 
+     * actualiza mazo con las cartas repartidas eliminadas de el,
      * y las repartidas inicialmente que no se pusieorn en la mano, reincorporadas
      */
     public void actualizarConTrampa(Carta[] repartidas, Carta[] reincorporadas) {
@@ -206,7 +211,7 @@ public class Mazo {
     private void reemplazarCartasRepartidas(Carta[] repartidas, Carta[] reincorporadas) {
         int i = 0;
         int idxReincorporadas = 0;
-    
+
         while (i < cantidadCartas) {
             if (contieneCarta(repartidas, mazo[i])) {
                 if (idxReincorporadas < reincorporadas.length && reincorporadas[idxReincorporadas] != null) {
@@ -225,7 +230,7 @@ public class Mazo {
         }
     }
 
-        /**
+    /**
      * Verifica si una carta está presente en un arreglo.
      */
     private boolean contieneCarta(Carta[] arreglo, Carta carta) {
@@ -241,5 +246,5 @@ public class Mazo {
 
 
 
-    
-}  
+
+}

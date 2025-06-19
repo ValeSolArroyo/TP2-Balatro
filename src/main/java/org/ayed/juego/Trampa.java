@@ -98,13 +98,18 @@ public class Trampa {
         return suma;
     }
 
-    private static int buscarIndice(Carta[] arreglo, Carta objetivo) {
-        for (int i = 0; i < arreglo.length; i++) {
-            if (arreglo[i].mismaCarta(objetivo)) {
-                return i;
-            }
+    private static int buscarIndice(Carta[] cartas, Carta objetivo) {
+        int i = 0;
+        boolean encontrado = false;
+
+        while (i < cartas.length && !encontrado) {
+            if (cartas[i].mismaCarta(objetivo))
+                encontrado = true;
+            else
+                i++;
         }
-        return -1;
+
+        return encontrado ? i : -1;
     }
 
     // Algoritmo Greedy
@@ -158,7 +163,7 @@ public class Trampa {
         return seleccionadas;
     }
 
-    // Algoritmo Generativo
+// Algoritmo Generativo
     /**
      * Genera una cantidad dada de manos aleatorias y devuelve la mejor según puntaje total.
      *
@@ -168,36 +173,32 @@ public class Trampa {
     public static Mano algoritmoGenerativo(int cantidadManos) {
         Mazo mazoTrampa = new Mazo();
         Random rnd = new Random();
-
         //Creo nueva mano aleatoria
         Mano mejorMano = new Mano(mazoTrampa.repartir(10));
         NumeroGrande mejorPuntaje = new NumeroGrande("0");
         mejorMano.setterCartasTrampa(seleccionarCartasAleatorias(mejorMano.cartasEnMano(), 5, rnd));
         mejorPuntaje = mejorMano.calcularPuntajeTotal();
-        //PRINTS DE PRUEBA
-       /*  System.out.println("Puntaje mano aleatoria 0:" + " puntaje:" + mejorPuntaje.toString());
+        /* PRINTS DE PRUEBA
+        System.out.println("Mejor Mano puntaje: " + mejorPuntaje.toString());
         mejorMano.mostrarCartasMano();
-        mejorMano.mostrarCartasJugando(); */
-
+        mejorMano.mostrarCartasJugando();*/
         for (int i = 0; i < cantidadManos - 1; i++) {
             Mano manoTemporal = new Mano(mazoTrampa.repartir(10));
             NumeroGrande puntajeTemporal = new NumeroGrande("0");
             manoTemporal.setterCartasTrampa(seleccionarCartasAleatorias(manoTemporal.cartasEnMano(), 5, rnd));
             puntajeTemporal = manoTemporal.calcularPuntajeTotal();
-            //PRINTS DE PRUEBA
-           /*  System.out.println("MOSTRAR vectores mano Aleatoria " +(i +1) + " puntaje:" + puntajeTemporal.toString());
+            /* PRINTS DE PRUEBA
+            System.out.println("MOSTRAR vectores mano Aleatoria " +(i +1) + " puntaje:" + puntajeTemporal.toString());
             manoTemporal.mostrarCartasMano();
-            manoTemporal.mostrarCartasJugando(); */
-
-
-            // Verificar si es mejor que la mejor actual
+            manoTemporal.mostrarCartasJugando();*/
+            // Verifica si es mejor que la mejor actual
             if (puntajeTemporal.comparar(mejorPuntaje) > 0) {
                 mejorMano = manoTemporal;
+                mejorPuntaje = puntajeTemporal;
             }
         }
         return mejorMano;
     }
-    
     /**
      * Selecciona una cantidad de cartas al azar desde un conjunto sin repetir.
      *
@@ -210,7 +211,6 @@ public class Trampa {
         Carta[] seleccionadas = new Carta[cantidad];
         boolean[] usadas = new boolean[cartasDisponibles.length];
         int seleccionCount = 0;
-
         while (seleccionCount < cantidad) {
             int idx = random.nextInt(cartasDisponibles.length);
             if (!usadas[idx]) {
@@ -218,12 +218,11 @@ public class Trampa {
                 usadas[idx] = true;
             }
         }
-
         return seleccionadas;
     }
 
     public static Carta[] mejorManoFuerzaBruta(Carta[] cartasEnMano, int[][] grafoSinergia, Mazo mazo) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'mejorManoFuerzaBruta'");
-    } 
+    }
 }

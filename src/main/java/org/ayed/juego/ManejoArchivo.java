@@ -1,5 +1,7 @@
 package org.ayed.juego;
 
+import org.ayed.tda.numeroGrande.NumeroGrande;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
@@ -16,12 +18,12 @@ public class ManejoArchivo {
 
     /**
      * Guarda una línea con el resultado de la partida en el archivo clasificacion.csv.
-     * 
-     * @param nombreJugador  	Nombre del jugador.
-     * @param puntajeFinal   	Puntaje total obtenido.
-     * @param rondaAlcanzada 	Ronda que alcanzó el jugador, de 1 a 3.
+     *
+     * @param nombreJugador     Nombre del jugador.
+     * @param puntajeFinal      Puntaje total obtenido.
+     * @param rondaAlcanzada    Ronda que alcanzó el jugador, de 1 a 3.
      */
-    public static void guardarClasificacion(String nombreJugador, int puntajeFinal, int rondaAlcanzada) {
+    public static void guardarClasificacion(String nombreJugador, NumeroGrande puntajeFinal, int rondaAlcanzada) {
         // Saber y setear la hora en que se jugó.
         LocalDateTime ahora = LocalDateTime.now();
         String fechaHora = ahora.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
@@ -29,8 +31,8 @@ public class ManejoArchivo {
         String fila = fechaHora + "," + nombreJugador + "," + puntajeFinal + "," + rondaAlcanzada;
 
         try (FileWriter fw = new FileWriter("clasificacion.csv", true);
-                BufferedWriter bw = new BufferedWriter(fw);
-                PrintWriter out = new PrintWriter(bw)) {
+             BufferedWriter bw = new BufferedWriter(fw);
+             PrintWriter out = new PrintWriter(bw)) {
 
             out.println(fila);
 
@@ -41,13 +43,14 @@ public class ManejoArchivo {
 
     /**
      * Guarda una línea con el resultado de la ronda en el archivo resultados.csv.
-     * 
-     * @param nombreJugador 	Nombre del jugador.
-     * @param ronda        	 	Ronda que alcanzó el jugador, de 1 a 3.
-     * @param valorCartas   	Valor de las cartas de la ronda.
-     * @param valorJokers   	Valor de los jokers de la ronda.
-     * @param puntaje       	Puntaje de la ronda.
+     *
+     * @param nombreJugador     Nombre del jugador.
+     * @param ronda            Ronda que alcanzó el jugador, de 1 a 3.
+     * @param valorCartas       Valor de las cartas de la ronda.
+     * @param valorJokers       Valor de los jokers de la ronda.
+     * @param puntaje           Puntaje de la ronda.
      */
+    // Falta implementarlo bien para que funcione correctamente en el Balatro
     public static void guardarResultadoRonda(String nombreJugador, int ronda, int valorCartas, int valorJokers, int puntaje) {
         // Saber y setear la hora en que se jugó.
         LocalDateTime ahora = LocalDateTime.now();
@@ -56,8 +59,8 @@ public class ManejoArchivo {
         String fila = fechaHora + "," + nombreJugador + "," + ronda + "," + valorCartas + "," + valorJokers + "," + puntaje;
 
         try (FileWriter fw = new FileWriter("resultados.csv", true);
-                BufferedWriter bw = new BufferedWriter(fw);
-                PrintWriter out = new PrintWriter(bw)) {
+             BufferedWriter bw = new BufferedWriter(fw);
+             PrintWriter out = new PrintWriter(bw)) {
 
             out.println(fila);
 
@@ -68,7 +71,7 @@ public class ManejoArchivo {
 
     /**
      * Carga todas las filas del archivo clasificacion.csv y las devuelve como una lista de strings, que luego se muestra por consola.
-     * 
+     *
      * @return La tabla de clasificaciones.
      */
     public static List<String> mostrarClasificacion() {

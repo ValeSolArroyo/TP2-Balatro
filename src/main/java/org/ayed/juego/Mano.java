@@ -16,12 +16,11 @@ public class Mano {
     private Joker[] jokersUsados;
     private int jokersJugando;
     private NumeroGrande puntajeTotal;
-    private NumeroGrande dinero;
 
     /**
      * Constructor de Mano.
-     * 
-     * @param cartasMano 	Vector de cartas correspondiente a la mano, máximo 10 cartas.
+     *
+     * @param cartasMano    Vector de cartas correspondiente a la mano, máximo 10 cartas.
      */
     public Mano(Carta[] cartasMano) {
         this.cartasMano = cartasMano;
@@ -35,7 +34,7 @@ public class Mano {
 
     /**
      * Devuelve el vector de las cartas en mano.
-     * 
+     *
      * @return Cartas en mano.
      */
     public Carta[] cartasEnMano() {
@@ -44,8 +43,8 @@ public class Mano {
 
     /**
      * Agrega una carta a las cartas que están en juego.
-     * 
-     * @param carta 	Carta a agregar.
+     *
+     * @param carta     Carta a agregar.
      */
     public void agregarCarta(Carta carta) {
         if (cartaYaAgregada(carta)) {
@@ -60,7 +59,7 @@ public class Mano {
     /**
      * Verifica si una carta ya fue agregada al conjunto de cartas jugando.
      *
-     * @param carta 	Carta a verificar.
+     * @param carta     Carta a verificar.
      * @return true si la carta ya está agregada, false de lo contrario.
      */
     private boolean cartaYaAgregada(Carta carta) {
@@ -75,8 +74,8 @@ public class Mano {
 
     /**
      * Devuelve la carta en la posición indicada.
-     * 
-     * @param posicion 	Índice de la carta, de 0 a 9.
+     *
+     * @param posicion  Índice de la carta, de 0 a 9.
      * @return Carta en la posición.
      * @throws IllegalArgumentException si la posición es inválida.
      */
@@ -89,7 +88,7 @@ public class Mano {
 
     /**
      * Suma el puntaje de las cartas que están en juego.
-     * 
+     *
      * @return Puntaje total de cartas en juego.
      */
     private NumeroGrande puntajeCartas() {
@@ -102,17 +101,17 @@ public class Mano {
 
     /**
      * Calcula el puntaje total de la mano, teniendo en cuenta el valor propio de la carta, la sinergía y que luego eso se multiplica por el valor de los Jokers.
-     * 
+     *
      * @return Puntaje total.
      */
     public NumeroGrande calcularPuntajeTotal() {
         NumeroGrande puntajeCartas = puntajeCartas();
         NumeroGrande puntajeComodines = puntajeJokers();
         puntajeTotal = puntajeTotal.sumar(puntajeCartas);
-    
+
         if(jokersJugando == 0){
             return puntajeTotal;
-        }    
+        }
         else{
             puntajeTotal = puntajeTotal.multiplicar(puntajeComodines);
             return puntajeTotal;
@@ -121,7 +120,7 @@ public class Mano {
 
     /**
      * Devuelve la cantidad de cartas que están en juego.
-     * 
+     *
      * @return Cantidad de cartas que están en juego.
      */
     public int cantCartasJugando() {
@@ -130,9 +129,9 @@ public class Mano {
 
     /**
      * Descarta las cartas que están en juego en base a las posiciones indicadas.
-     * 
-     * @param descartes   		Vector de strings con posiciones a descartar.
-     * @param cantDescartes 	Cantidad de descartes.
+     *
+     * @param descartes        Vector de strings con posiciones a descartar.
+     * @param cantDescartes     Cantidad de descartes.
      */
     public void descartar(String[] descartes, int cantDescartes) {
         boolean[] aEliminar = new boolean[cantCartasJugando]; // para marcar qué posiciones eliminar
@@ -168,7 +167,7 @@ public class Mano {
             }
         }
     }
-    
+
 
     /**
      * Muestra las cartas repartidas en la mano.
@@ -194,9 +193,9 @@ public class Mano {
 
     /**
      * Usa los Jokers indicados.
-     * 
-     * @param jokersAUsar 	Vector con nombres de jokers a usar (válidos, máximo 5).
-     * @param cantidad    	Cantidad de jokers a usar.
+     *
+     * @param jokersAUsar   Vector con nombres de jokers a usar (válidos, máximo 5).
+     * @param cantidad      Cantidad de jokers a usar.
      * @throws IllegalArgumentException si el nombre es inválido, ya está en uso o si supera el máximo de Jokers a jugar.
      */
     public void usarJoker(String[] jokersAUsar, int cantidad) {
@@ -224,8 +223,8 @@ public class Mano {
 
     /**
      * Busca un joker por nombre.
-     * 
-     * @param nombre 	Nombre del joker.
+     *
+     * @param nombre    Nombre del joker.
      * @return El joker encontrado o null en caso de que no exista.
      */
     private Joker buscarJoker(String nombre) {
@@ -245,8 +244,8 @@ public class Mano {
 
     /**
      * Indica si un joker está en uso.
-     * 
-     * @param nombre 	Nombre del joker.
+     *
+     * @param nombre    Nombre del joker.
      * @return true si está en uso, false si no lo está.
      */
     private boolean jokerEnUso(String nombre) {
@@ -261,9 +260,9 @@ public class Mano {
 
     /**
      * Quita Jokers indicados del vector de uso.
-     * 
-     * @param jokersAEliminar 	Vector con nombres de Jokers a eliminar.
-     * @param cantidad        	Cantidad a eliminar.
+     *
+     * @param jokersAEliminar   Vector con nombres de Jokers a eliminar.
+     * @param cantidad          Cantidad a eliminar.
      * @throws IllegalArgumentException si no hay jokers en uso o si el nombre es inválido.
      */
     public void noUsarJoker(String[] jokersAEliminar, int cantidad) {
@@ -286,8 +285,8 @@ public class Mano {
 
     /**
      * Quita un Joker del vector por nombre.
-     * 
-     * @param nombreComodin 	Nombre del Joker a sacar.
+     *
+     * @param nombreComodin     Nombre del Joker a sacar.
      */
     private void sacar(String nombreComodin) {
         int i = 0;
@@ -304,8 +303,8 @@ public class Mano {
 
     /**
      * Elimina un Joker del vector, en la posición indicada.
-     * 
-     * @param posicion 	Posición válida a eliminar.
+     *
+     * @param posicion  Posición válida a eliminar.
      */
     private void eliminarJoker(int posicion) {
         if (jokersJugando == 1 || posicion == jokersJugando - 1) {
@@ -350,7 +349,7 @@ public class Mano {
 
     /**
      * Devuelve la cantidad de puntos de los Jokers en uso.
-     * 
+     *
      * @return Puntaje de los Jokers usados.
      */
     public NumeroGrande puntajeJokers() {
@@ -362,47 +361,36 @@ public class Mano {
     }
 
     /**
-     * Incrementa el dinero con la ganancia pasada.
-     * 
-     * @param ganancia 	Total de ganancia que debe incrementar.
-     */
-    public void incrementarDinero(NumeroGrande ganancia) {
-        NumeroGrande total = dinero.sumar(ganancia);
-        dinero = total;
-    }
-
-    /**
-     * Muestra el dinero actual.
-     */
-    public void mostrarDinero() {
-        System.out.print("Tu dinero es:");
-        // dinero.mostrar(); // hay que implementar mostrar en NumeroGrande
-    }
-
-    /**
      * Muestra el puntaje total alcanzado en esta mano.
      */
     public void mostrarPuntajeTotal() {
-        calcularPuntajeTotal();
-        System.out.print("Tu puntaje alcanzado en esta mano es:");
-        System.out.println(puntajeTotal.toString()); // hay que implementar mostrar en NumeroGrande
+        System.out.println("Tu puntaje alcanzado en esta mano es: " + puntajeTotal.toString());
     }
 
     /**
      * Setea las cartas jugadas por la trampa.
-     * 
-     * @param mejoreCartas 	Vector con las mejores cartas.
+     *
+     * @param mejoreCartas  Vector con las mejores cartas.
      */
     public void setterCartasTrampa(Carta[] mejoreCartas) {
         cartasJugando = mejoreCartas;
         cantCartasJugando = MAX_CARTAS_JUGANDO;
     }
 
-    public Carta obtenerCartaJugando(int posicion) {
-    if (posicion < 0 || posicion >= cantCartasJugando) {
-        throw new IllegalArgumentException("Posición inválida en cartas jugando");
+    /**
+     * Setea el PuntajeTotal.
+     *
+     * @param puntajeTotal  PuntajeTotal a asignar
+     */
+    public void setterPuntajeTotal(NumeroGrande puntajeTotal){
+        this.puntajeTotal = puntajeTotal;
     }
-    return cartasJugando[posicion];
-}
+
+    public Carta obtenerCartaJugando(int posicion) {
+        if (posicion < 0 || posicion >= cantCartasJugando) {
+            throw new IllegalArgumentException("Posición inválida en cartas jugando");
+        }
+        return cartasJugando[posicion];
+    }
 
 }
