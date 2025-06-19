@@ -156,6 +156,20 @@ public class Mano {
         cantCartasJugando = nuevoIndice;
     }
 
+    public void removerCarta(Carta carta) {
+        for (int i = 0; i < cantCartasJugando; i++) {
+            if (cartasJugando[i].mismaCarta(carta)) {
+                // Reacomoda las cartas
+                for (int j = i; j < cantCartasJugando - 1; j++) {
+                    cartasJugando[j] = cartasJugando[j + 1];
+                }
+                cartasJugando[--cantCartasJugando] = null;
+                return;
+            }
+        }
+    }
+    
+
     /**
      * Muestra las cartas repartidas en la mano.
      */

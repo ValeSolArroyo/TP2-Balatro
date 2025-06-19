@@ -54,7 +54,7 @@ public class InterfazMenuGUI {
         int numeroAleatorio = (int) (Math.random() * 5);
         mazo = new Mazo();
         grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
-        mano = new Mano(mazo.repartirMano());
+        mano = new Mano(mazo.repartir(10));
         ronda = 0;
         perdio = false;
 
@@ -73,7 +73,7 @@ public class InterfazMenuGUI {
             perdio = true;
         } else {
             ronda++;
-            mano = new Mano(mazo.repartirMano());
+            mano = new Mano(mazo.repartir(10));
         }
         jugarRondas(); // Llamar la siguiente ronda cuando se cierra la actual
     });

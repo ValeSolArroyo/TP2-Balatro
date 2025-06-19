@@ -5,9 +5,8 @@ import java.awt.*;
 
 public class InterfazRondaGUI {
     private JFrame ventana;
-    private JTextArea areaCartas;
-    private JTextArea areaJugando;
-    private JTextArea areaJokers;
+    private JPanel panelCartas;
+    private JPanel panelJugando;
     private JLabel labelPuntaje;
 
     private Mano mano;
@@ -22,21 +21,20 @@ public class InterfazRondaGUI {
         this.onFinishCallback = onFinishCallback;
 
         ventana = new JFrame("Ronda de Juego");
-        ventana.setSize(600, 600);
+        ventana.setSize(1000, 800);
         ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         ventana.setLayout(new BorderLayout());
 
-        JPanel centro = new JPanel(new GridLayout(3, 1));
-        areaCartas = new JTextArea();
-        areaJugando = new JTextArea();
-        areaJokers = new JTextArea();
-        areaCartas.setEditable(false);
-        areaJugando.setEditable(false);
-        areaJokers.setEditable(false);
-        centro.add(new JScrollPane(areaCartas));
-        centro.add(new JScrollPane(areaJugando));
-        centro.add(new JScrollPane(areaJokers));
+        // Panel central con cartas
+        JPanel centro = new JPanel(new GridLayout(2, 1));
 
+        panelCartas = new JPanel(new FlowLayout());
+        panelJugando = new JPanel(new FlowLayout());
+
+        centro.add(panelCartas);
+        centro.add(panelJugando);
+
+        // Botones abajo
         JPanel botones = new JPanel(new FlowLayout());
         JButton botonFuerzaBruta = new JButton("Trampa Fuerza Bruta");
         JButton botonGreedy = new JButton("Trampa Greedy");
@@ -54,6 +52,8 @@ public class InterfazRondaGUI {
         botones.add(botonJugar);
 
         labelPuntaje = new JLabel("Puntaje: -");
+        labelPuntaje.setFont(new Font("SansSerif", Font.BOLD, 18));
+        labelPuntaje.setHorizontalAlignment(SwingConstants.CENTER);
 
         ventana.add(centro, BorderLayout.CENTER);
         ventana.add(botones, BorderLayout.SOUTH);
@@ -66,22 +66,51 @@ public class InterfazRondaGUI {
     }
 
     private void actualizarVista() {
-        StringBuilder sbMano = new StringBuilder("Cartas en mano:\n");
+        panelCartas.removeAll();
+        panelJugando.removeAll();
+    
         for (int i = 0; i < 10; i++) {
-            Carta c = mano.obtenerCarta(i);
-            sbMano.append("[" + i + "] ").append(c.numero()).append(c.palo()).append(" (" + c.puntaje() + ")\n");
+            Carta carta = mano.obtenerCarta(i);
+    
+            CartaVisual visual = new CartaVisual(carta, () -> {
+                if (cartaSeleccionada(carta)) {
+                    mano.removerCarta(carta);
+                } else {
+                    if (mano.cantCartasJugando() >= 5) {
+                        JOptionPane.showMessageDialog(ventana, "No podés seleccionar más de 5 cartas.");
+                        return;
+                    }
+                    mano.agregarCarta(carta);
+                }
+                actualizarVista(); // refrescar visualización
+            });
+    
+            panelCartas.add(visual);
         }
-        areaCartas.setText(sbMano.toString());
-
-        StringBuilder sbJugando = new StringBuilder("Cartas seleccionadas:\n");
+    
         for (int i = 0; i < mano.cantCartasJugando(); i++) {
-            Carta c = mano.obtenerCartaJugando(i);
-            sbJugando.append("- ").append(c.numero()).append(c.palo()).append(" (" + c.puntaje() + ")\n");
+            Carta jugada = mano.obtenerCartaJugando(i);
+            panelJugando.add(new CartaVisual(jugada, null)); // sin interacción
         }
-        areaJugando.setText(sbJugando.toString());
-
+    
         labelPuntaje.setText("Puntaje: " + mano.calcularPuntajeTotal());
+    
+        panelCartas.revalidate();
+        panelCartas.repaint();
+        panelJugando.revalidate();
+        panelJugando.repaint();
     }
+    
+
+    private boolean cartaSeleccionada(Carta carta) {
+        for (int i = 0; i < mano.cantCartasJugando(); i++) {
+            if (mano.obtenerCartaJugando(i).mismaCarta(carta)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
 
     private void aplicarTrampaFuerzaBruta() {
         Carta[] resultado = Trampa.mejorManoFuerzaBruta(mano.cartasEnMano(), grafoSinergia, mazo);
@@ -111,11 +140,12 @@ public class InterfazRondaGUI {
     }
 
     private void jugarMano() {
-    JOptionPane.showMessageDialog(ventana, "Puntaje final: " + mano.calcularPuntajeTotal());
-    ventana.dispose();
-    if (onFinishCallback != null) {
-        onFinishCallback.run(); // avisar al Menu
+        JOptionPane.showMessageDialog(ventana, "Puntaje final: " + mano.calcularPuntajeTotal());
+        ventana.dispose();
+        if (onFinishCallback != null) {
+            onFinishCallback.run(); // avisar al Menu
+        }
     }
 }
 
-}
+

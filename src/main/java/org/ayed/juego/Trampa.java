@@ -220,5 +220,10 @@ public class Trampa {
         }
 
         return seleccionadas;
+    }
+
+    public static Carta[] mejorManoFuerzaBruta(Carta[] cartasEnMano, int[][] grafoSinergia, Mazo mazo) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'mejorManoFuerzaBruta'");
     } 
 }
