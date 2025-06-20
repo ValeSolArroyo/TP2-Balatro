@@ -64,19 +64,16 @@ public class Menu {
                     }
                     if (perdio == true) {
                         System.out.println("\nHa perdido el juego");
-                        guardarClasificacion(nombre, puntajeObtenido, ronda);
-                        opcion = 0;
                     }
                     else{
                         System.out.println("\nHa ganado el juego");
-                        guardarClasificacion(nombre, puntajeObtenido, ronda);
-                        opcion = 0;
                     }
                     break;
 
                 case 0:
                     System.out.println("Saliendo del juego.");
                     scanner.close();
+                    guardarClasificacion(nombre, puntajeObtenido, ronda);
                     break;
 
                 default:
@@ -105,6 +102,9 @@ public class Menu {
             System.out.print("Elija una opción: ");
 
             mano.mostrarCartasMano();
+            mano.calcularPuntajeTotal();
+            mano.mostrarPuntajeTotal();
+            mano.setterPuntajeTotal(new NumeroGrande("0"));
             mano.mostrarCartasJugando();
             mano.mostrarJokers();
             mano.mostrarJokersUsados();
@@ -155,9 +155,13 @@ public class Menu {
                     if (puntajeObtenido.comparar(puntajeObjetivo) >= 0){
                         NumeroGrande puntajeSumar = new NumeroGrande("50");
                         puntajeObjetivo = puntajeObjetivo.sumar(puntajeSumar); // 250 + 50
-                        puntajeObtenido = new NumeroGrande("0");
-                        mano.setterPuntajeTotal(new NumeroGrande("0"));
+                        if (ronda < 3){
+                            puntajeObtenido = new NumeroGrande("0");
+                            mano.setterPuntajeTotal(new NumeroGrande("0"));
+                        }
                         ronda += 1;
+                        Carta[] cartasNuevas = mazo.repartir(mano.cantCartasJugando());
+                        removerCarta(cartasNuevas);
                     }
                     else{
                         perdio = true;
@@ -184,12 +188,25 @@ public class Menu {
                     System.out.println("Cartas en mano con trampa de algo generativo");
                     mano.mostrarCartasMano();
                     mazo.mostrarCartas();
-                case 0:
-                    return; // Salir del menú mano
+                    break;
 
                 default:
                     System.out.println("Opción no válida.");
             }
         } while (true);
+    }
+
+    public void removerCarta(Carta[] nuevasCartas) {
+        int cartasReemplazadas = 0;
+        for (int i = 0; i <= 9; i++) { // Recorre las cartas de las mano
+            for (int j = 0; j < mano.cantCartasJugando(); j++) {
+                //System.out.println("j = " + j);
+                if (mano.obtenerCarta(i).mismaCarta(mano.obtenerCartaJugando(j))) {
+                    mano.modificarCarta(nuevasCartas[cartasReemplazadas], i);
+                    cartasReemplazadas++;
+                    mano.removerCarta(mano.obtenerCartaJugando(j));
+                }
+            }
+        }
     }
 }

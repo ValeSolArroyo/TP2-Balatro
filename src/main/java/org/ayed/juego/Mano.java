@@ -41,6 +41,10 @@ public class Mano {
         return cartasMano;
     }
 
+    public void modificarCarta(Carta carta, int indice) {
+        cartasMano[indice] = carta;
+    }
+
     /**
      * Agrega una carta a las cartas que están en juego.
      *
