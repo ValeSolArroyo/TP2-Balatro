@@ -111,15 +111,14 @@ public class Mano {
     public NumeroGrande calcularPuntajeTotal() {
         NumeroGrande puntajeCartas = puntajeCartas();
         NumeroGrande puntajeComodines = puntajeJokers();
-        puntajeTotal = puntajeTotal.sumar(puntajeCartas);
 
         if(jokersJugando == 0){
-            return puntajeTotal;
+            puntajeTotal = puntajeCartas;
         }
         else{
-            puntajeTotal = puntajeTotal.multiplicar(puntajeComodines);
-            return puntajeTotal;
+            puntajeTotal = puntajeCartas.multiplicar(puntajeComodines);
         }
+        return puntajeTotal;
     }
 
     /**
