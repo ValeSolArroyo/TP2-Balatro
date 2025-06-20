@@ -7,6 +7,7 @@ public class InterfazRondaGUI {
     private JFrame ventana;
     private JPanel panelCartas;
     private JPanel panelJugando;
+    private JPanel panelJokers;
     private JLabel labelPuntaje;
 
     private Mano mano;
@@ -18,41 +19,47 @@ public class InterfazRondaGUI {
         this.mano = mano;
         this.grafoSinergia = grafoSinergia;
         this.mazo = mazo;
-        this.onFinishCallback = onFinishCallback;
+        this.onFinishCallback = onFinishCallback; // Callback para avisar al menú cuando se termine la ronda
 
         ventana = new JFrame("Ronda de Juego");
         ventana.setSize(1000, 800);
         ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         ventana.setLayout(new BorderLayout());
 
-        // Panel central con cartas
-        JPanel centro = new JPanel(new GridLayout(2, 1));
+        //Icono
+        ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro.png"));
+        ventana.setIconImage(iconoVentana.getImage());
 
+        // Panel central
+        JPanel centro = new JPanel(new GridLayout(3, 1));
         panelCartas = new JPanel(new FlowLayout());
         panelJugando = new JPanel(new FlowLayout());
+        panelJokers = new JPanel(new FlowLayout());
 
         centro.add(panelCartas);
         centro.add(panelJugando);
-
+        centro.add(panelJokers);
+        
         // Botones abajo
         JPanel botones = new JPanel(new FlowLayout());
         JButton botonFuerzaBruta = new JButton("Trampa Fuerza Bruta");
         JButton botonGreedy = new JButton("Trampa Greedy");
-        JButton botonAgregarCarta = new JButton("Agregar carta manual");
+        JButton botonGenerativo = new JButton("Trampa Generativo");
         JButton botonJugar = new JButton("Jugar Mano");
 
         botonFuerzaBruta.addActionListener(e -> aplicarTrampaFuerzaBruta());
         botonGreedy.addActionListener(e -> aplicarTrampaGreedy());
-        botonAgregarCarta.addActionListener(e -> agregarCartaManual());
+        botonGenerativo.addActionListener(e -> aplicarTrampaGenerativa());
         botonJugar.addActionListener(e -> jugarMano());
 
         botones.add(botonFuerzaBruta);
         botones.add(botonGreedy);
-        botones.add(botonAgregarCarta);
+        botones.add(botonGenerativo);
         botones.add(botonJugar);
 
+        // Puntaje
         labelPuntaje = new JLabel("Puntaje: -");
-        labelPuntaje.setFont(new Font("SansSerif", Font.BOLD, 18));
+        labelPuntaje.setFont(new Font("Consolas", Font.BOLD, 24));
         labelPuntaje.setHorizontalAlignment(SwingConstants.CENTER);
 
         ventana.add(centro, BorderLayout.CENTER);
@@ -68,10 +75,11 @@ public class InterfazRondaGUI {
     private void actualizarVista() {
         panelCartas.removeAll();
         panelJugando.removeAll();
-    
+        panelJokers.removeAll();
+
+        // Cartas disponibles
         for (int i = 0; i < 10; i++) {
             Carta carta = mano.obtenerCarta(i);
-    
             CartaVisual visual = new CartaVisual(carta, () -> {
                 if (cartaSeleccionada(carta)) {
                     mano.removerCarta(carta);
@@ -84,21 +92,43 @@ public class InterfazRondaGUI {
                 }
                 actualizarVista(); // refrescar visualización
             });
-    
             panelCartas.add(visual);
         }
     
+        // Cartas seleccionadas
         for (int i = 0; i < mano.cantCartasJugando(); i++) {
             Carta jugada = mano.obtenerCartaJugando(i);
             panelJugando.add(new CartaVisual(jugada, null)); // sin interacción
         }
-    
+
+        // Mostrar jokers con estilo y clickeables
+        for (int i = 0; i < 10; i++) {
+            Joker j = mano.obtenerJokerDisponible(i);
+            boolean activo = mano.jokerEnUso(j.nombre());
+            JokerVisual visual = new JokerVisual(j, activo, () -> {
+                try {
+                    if (mano.jokerEnUso(j.nombre())) {
+                        mano.noUsarJoker(new String[] { j.nombre() }, 1);
+                    } else {
+                        mano.usarJoker(new String[] { j.nombre() }, 1);
+                    }
+                    actualizarVista();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(ventana, "Error: " + ex.getMessage());
+                }
+            });
+            panelJokers.add(visual);
+        }
+        
         labelPuntaje.setText("Puntaje: " + mano.calcularPuntajeTotal());
     
+        // Actualizar paneles
         panelCartas.revalidate();
         panelCartas.repaint();
         panelJugando.revalidate();
         panelJugando.repaint();
+        panelJokers.revalidate();
+        panelJokers.repaint();
     }
     
 
@@ -109,8 +139,7 @@ public class InterfazRondaGUI {
             }
         }
         return false;
-    }
-    
+    }    
 
     private void aplicarTrampaFuerzaBruta() {
         Carta[] resultado = Trampa.mejorManoFuerzaBruta(mano.cartasEnMano(), grafoSinergia, mazo);
@@ -124,18 +153,9 @@ public class InterfazRondaGUI {
         actualizarVista();
     }
 
-    private void agregarCartaManual() {
-        String input = JOptionPane.showInputDialog("Índices de cartas a agregar (0-9), separados por coma:");
-        if (input == null) return;
-        String[] partes = input.split(",");
-        for (String parte : partes) {
-            try {
-                int i = Integer.parseInt(parte.trim());
-                mano.agregarCarta(mano.obtenerCarta(i));
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(ventana, "Índice inválido: " + parte);
-            }
-        }
+    private void aplicarTrampaGenerativa() {
+        Carta[] resultado = Trampa.algoritmoGenerativo(3).cartasEnMano();
+        mano.setterCartasTrampa(resultado);
         actualizarVista();
     }
 
@@ -147,5 +167,3 @@ public class InterfazRondaGUI {
         }
     }
 }
-
-

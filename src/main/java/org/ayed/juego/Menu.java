@@ -175,7 +175,7 @@ public class Menu {
                     break;
 
                 case 7:
-                    Carta[] cartasFuerzaBruta = Trampa.fuerzaBrutaConSinergia(mano.cartasEnMano(), grafoSinergia, mazo);
+                    Carta[] cartasFuerzaBruta = Trampa.mejorManoFuerzaBruta(mano.cartasEnMano(), grafoSinergia, mazo);
                     mano.setterCartasTrampa(cartasFuerzaBruta);
                     mano.mostrarCartasJugando();
                     break;

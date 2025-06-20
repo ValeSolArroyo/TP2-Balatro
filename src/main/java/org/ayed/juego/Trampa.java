@@ -22,15 +22,15 @@ public class Trampa {
      * @return Arreglo con las 5 cartas que generan el mejor puntaje.
      * @throws IllegalArgumentException Si el arreglo no contiene exactamente 10 cartas.
      */
-    public static Carta[] fuerzaBrutaConSinergia(Carta[] cartasMano, int[][] grafoSinergia, Mazo mazo) {
+    public static Carta[] mejorManoFuerzaBruta(Carta[] cartasMano, int[][] grafoSinergia, Mazo mazo) {
         int[][] matriz10 = Mazo.construirMatriz10(cartasMano, grafoSinergia, mazo);
-        return mejorManoFuerzaBruta(cartasMano, matriz10);
+        return fuerzaBrutaConSinergia(cartasMano, matriz10);
     }
 
     /**
      * Metodo principal de fuerza bruta.
      */
-    public static Carta[] mejorManoFuerzaBruta(Carta[] cartasMano, int[][] matriz10) {
+    public static Carta[] fuerzaBrutaConSinergia(Carta[] cartasMano, int[][] matriz10) {
         if (cartasMano == null || cartasMano.length != 10) {
             throw new IllegalArgumentException("Se requieren exactamente 10 cartas.");
         }
@@ -221,8 +221,8 @@ public class Trampa {
         return seleccionadas;
     }
 
-    public static Carta[] mejorManoFuerzaBruta(Carta[] cartasEnMano, int[][] grafoSinergia, Mazo mazo) {
+    public static Carta[] fuerzaBrutaConSinergia(Carta[] cartasEnMano, int[][] grafoSinergia, Mazo mazo) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'mejorManoFuerzaBruta'");
+        throw new UnsupportedOperationException("Unimplemented method 'fuerzaBrutaConSinergia'");
     }
 }

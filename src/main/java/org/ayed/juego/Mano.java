@@ -252,7 +252,7 @@ public class Mano {
      * @param nombre    Nombre del joker.
      * @return true si está en uso, false si no lo está.
      */
-    private boolean jokerEnUso(String nombre) {
+    public boolean jokerEnUso(String nombre) {
         boolean enUso = false;
         for (int i = 0; i < jokersJugando && !enUso; i++) {
             if (jokersUsados[i].nombre().equals(nombre)) {
@@ -362,6 +362,19 @@ public class Mano {
             puntos += jokersUsados[i].valor();
         }
         return new NumeroGrande(String.valueOf(puntos));
+    }
+
+    /**
+     * Devuelve un Joker disponible en la posición indicada.
+     *
+     * @param i Índice del Joker a obtener, de 0 a 9.
+     * @return Joker en la posición indicada o null si no es válido.
+     */
+    public Joker obtenerJokerDisponible(int i) {
+        if (i >= 0 && i < JOKERS) {
+            return jokers[i];
+        }
+        return null;
     }
 
     /**

@@ -1,10 +1,8 @@
 package org.ayed.juego;
 
 import javax.swing.*;
-
-import org.ayed.tda.numeroGrande.NumeroGrande;
-
 import java.awt.*;
+import org.ayed.tda.numeroGrande.NumeroGrande;
 
 public class InterfazMenuGUI {
     private JFrame ventana;
@@ -22,21 +20,37 @@ public class InterfazMenuGUI {
 
     public InterfazMenuGUI() {
         ventana = new JFrame("Balatro - Menú Principal");
-        ventana.setSize(400, 300);
+        ventana.setSize(700, 600);
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        ventana.setLayout(new GridLayout(3, 1));
+        ventana.setLayout(new BorderLayout());
 
+        // 1. Imagenes
+        ImageIcon icono = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro2.png"));
+        JLabel labelImagen = new JLabel(icono);
+        labelImagen.setHorizontalAlignment(JLabel.CENTER);
+        ventana.add(labelImagen, BorderLayout.NORTH);
+
+        ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro.png"));
+        ventana.setIconImage(iconoVentana.getImage());
+
+        // 2. Botones en el centro
+        JPanel panelBotones = new JPanel(new GridLayout(3, 1));
         botonClasificacion = new JButton("1. Ver Clasificación");
         botonJugar = new JButton("2. Jugar Partida");
         botonSalir = new JButton("0. Salir");
+        botonClasificacion.setFont(new Font("Consolas", Font.BOLD, 35));
+        botonJugar.setFont(new Font("Consolas", Font.BOLD, 35));
+        botonSalir.setFont(new Font("Consolas", Font.BOLD, 35));
 
         botonClasificacion.addActionListener(e -> mostrarClasificacion());
         botonJugar.addActionListener(e -> comenzarPartida());
         botonSalir.addActionListener(e -> System.exit(0));
 
-        ventana.add(botonClasificacion);
-        ventana.add(botonJugar);
-        ventana.add(botonSalir);
+        panelBotones.add(botonClasificacion);
+        panelBotones.add(botonJugar);
+        panelBotones.add(botonSalir);
+
+        ventana.add(panelBotones, BorderLayout.CENTER);
 
         ventana.setVisible(true);
     }
