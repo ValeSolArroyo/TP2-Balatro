@@ -3,17 +3,23 @@ package org.ayed.juego;
 import javax.swing.*;
 import java.awt.*;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 public class InterfazRondaGUI {
     private JFrame ventana;
     private JPanel panelCartas;
     private JPanel panelJugando;
     private JPanel panelJokers;
     private JLabel labelPuntaje;
+    private JLabel labelObjetivo;
 
     private Mano mano;
     private int[][] grafoSinergia;
     private Mazo mazo;
     private Runnable onFinishCallback;
+
+    private static final String PUNTAJE_OBJETIVO = "150";
 
     public InterfazRondaGUI(Mano mano, int[][] grafoSinergia, Mazo mazo, Runnable onFinishCallback) {
         this.mano = mano;
@@ -22,9 +28,14 @@ public class InterfazRondaGUI {
         this.onFinishCallback = onFinishCallback; // Callback para avisar al menú cuando se termine la ronda
 
         ventana = new JFrame("Ronda de Juego");
-        ventana.setSize(1000, 800);
+        ventana.setSize(1150, 750);
         ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        ventana.setLayout(new BorderLayout());
+
+        // Fondo personalizado
+        ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/org/ayed/juego/fondo.png"));
+        FondoPanel fondo = new FondoPanel(fondoIcon.getImage(), 0.8f);
+        fondo.setLayout(new BorderLayout());
+        ventana.setContentPane(fondo);
 
         //Icono
         ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro.png"));
@@ -32,9 +43,13 @@ public class InterfazRondaGUI {
 
         // Panel central
         JPanel centro = new JPanel(new GridLayout(3, 1));
+        centro.setOpaque(false); // Hacer transparente el panel central
         panelCartas = new JPanel(new FlowLayout());
+        panelCartas.setOpaque(false);
         panelJugando = new JPanel(new FlowLayout());
+        panelJugando.setOpaque(false);
         panelJokers = new JPanel(new FlowLayout());
+        panelJokers.setOpaque(false);
 
         centro.add(panelCartas);
         centro.add(panelJugando);
@@ -42,6 +57,7 @@ public class InterfazRondaGUI {
         
         // Botones abajo
         JPanel botones = new JPanel(new FlowLayout());
+        botones.setOpaque(false); // Hacer transparente el panel de botones
         JButton botonFuerzaBruta = new JButton("Trampa Fuerza Bruta");
         JButton botonGreedy = new JButton("Trampa Greedy");
         JButton botonGenerativo = new JButton("Trampa Generativo");
@@ -52,6 +68,19 @@ public class InterfazRondaGUI {
         botonGenerativo.addActionListener(e -> aplicarTrampaGenerativa());
         botonJugar.addActionListener(e -> jugarMano());
 
+        // Estilizar botones
+        Color colorBotones = new Color(20, 89, 156);
+        estilizarBoton(botonFuerzaBruta, colorBotones, Color.WHITE);
+        estilizarBoton(botonGreedy, colorBotones, Color.WHITE);
+        estilizarBoton(botonGenerativo, colorBotones, Color.WHITE);
+        estilizarBoton(botonJugar, new Color(173, 28, 26), Color.WHITE);
+        botonFuerzaBruta.setPreferredSize(new Dimension(230, 50));
+        botonGreedy.setPreferredSize(new Dimension(230, 50));
+        botonGenerativo.setPreferredSize(new Dimension(230, 50));
+        botonJugar.setPreferredSize(new Dimension(230, 50));
+        UIManager.put("Button.focus", new Color(0, 0, 0, 0));
+
+        // Agregar botones al panel
         botones.add(botonFuerzaBruta);
         botones.add(botonGreedy);
         botones.add(botonGenerativo);
@@ -59,12 +88,68 @@ public class InterfazRondaGUI {
 
         // Puntaje
         labelPuntaje = new JLabel("Puntaje: -");
-        labelPuntaje.setFont(new Font("Consolas", Font.BOLD, 24));
+        labelPuntaje.setFont(new Font("Consolas", Font.BOLD, 30));
         labelPuntaje.setHorizontalAlignment(SwingConstants.CENTER);
+        labelPuntaje.setForeground(Color.WHITE);
 
-        ventana.add(centro, BorderLayout.CENTER);
-        ventana.add(botones, BorderLayout.SOUTH);
-        ventana.add(labelPuntaje, BorderLayout.NORTH);
+        labelObjetivo = new JLabel("Objetivo: " + PUNTAJE_OBJETIVO);
+        labelObjetivo.setFont(new Font("Consolas", Font.BOLD, 30));
+        labelObjetivo.setHorizontalAlignment(SwingConstants.CENTER);
+        labelObjetivo.setForeground(Color.WHITE);
+
+        JPanel panelArriba = new JPanel(new GridLayout(1, 2));
+        panelArriba.setOpaque(false); // Hacer transparente el panel de arriba
+        panelArriba.add(labelPuntaje);
+        panelArriba.add(labelObjetivo);
+
+        fondo.add(panelArriba, BorderLayout.NORTH);
+        fondo.add(centro, BorderLayout.CENTER);
+        fondo.add(botones, BorderLayout.SOUTH);
+    }
+
+    public static class FondoPanel extends JPanel {
+        private Image imagen;
+        private float opacidad;
+
+        public FondoPanel(Image imagen, float opacidad) {
+            this.imagen = imagen;
+            this.opacidad = opacidad; // Opacidad completa por defecto
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            if (imagen != null) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, opacidad));
+                g2.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
+                g2.dispose();
+            }
+        }
+    }
+
+    private void estilizarBoton(JButton boton, Color fondo, Color texto) {
+        boton.setFocusPainted(false);
+        boton.setBackground(fondo);
+        boton.setForeground(texto);
+        boton.setFont(new Font("Consolas", Font.BOLD, 20));
+        boton.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+
+
+        boton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                boton.setBackground(fondo.brighter());
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                boton.setBackground(fondo);
+            }
+        });
     }
 
     public void mostrar() {

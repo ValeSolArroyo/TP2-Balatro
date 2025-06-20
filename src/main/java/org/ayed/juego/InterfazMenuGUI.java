@@ -1,7 +1,13 @@
 package org.ayed.juego;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
+
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
 public class InterfazMenuGUI {
@@ -35,9 +41,9 @@ public class InterfazMenuGUI {
 
         // 2. Botones en el centro
         JPanel panelBotones = new JPanel(new GridLayout(3, 1));
-        botonClasificacion = new JButton("1. Ver Clasificación");
-        botonJugar = new JButton("2. Jugar Partida");
-        botonSalir = new JButton("0. Salir");
+        botonClasificacion = new JButton("Ver Clasificación");
+        botonJugar = new JButton("Jugar Partida");
+        botonSalir = new JButton("Salir");
         botonClasificacion.setFont(new Font("Consolas", Font.BOLD, 35));
         botonJugar.setFont(new Font("Consolas", Font.BOLD, 35));
         botonSalir.setFont(new Font("Consolas", Font.BOLD, 35));
@@ -51,13 +57,114 @@ public class InterfazMenuGUI {
         panelBotones.add(botonSalir);
 
         ventana.add(panelBotones, BorderLayout.CENTER);
-
         ventana.setVisible(true);
+
+        Color colorFondo = new Color(20, 89, 156);
+        Color texto = Color.WHITE;
+        botonClasificacion.setBackground(colorFondo);
+        botonClasificacion.setForeground(texto);
+        botonJugar.setBackground(colorFondo);
+        botonJugar.setForeground(texto);
+        botonSalir.setBackground(new Color(173, 28, 26));
+        botonSalir.setForeground(texto);
+        UIManager.put("Button.focus", new Color(0, 0, 0, 0));
+
+        // 3. Aplicar hover y colores
+        aplicarHover(botonClasificacion);
+        aplicarHover(botonJugar);
+        aplicarHover(botonSalir);
+    }
+    // Quita borde de enfoque feo
+
+    private void aplicarHover(JButton boton) {
+        Color original = boton.getBackground();
+        boton.setOpaque(true);
+        boton.setBorderPainted(false);
+
+        boton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                boton.setBackground(original.brighter());
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                boton.setBackground(original); // vuelve al original
+            }
+        });
     }
 
-    private void mostrarClasificacion() {
-        JOptionPane.showMessageDialog(ventana, "(WIP) Mostrar Clasificación desde CSV.");
+private void mostrarClasificacion() {
+    Lista<String> filas = ManejoArchivo.mostrarClasificacion();
+
+    if (filas.vacio()) {
+        JOptionPane.showMessageDialog(ventana, "No hay datos para mostrar todavía.");
+        return;
     }
+
+    String[] columnas = { "Fecha", "Jugador", "Puntaje", "Ronda" };
+    String[][] datos = new String[filas.tamanio()][4];
+
+    for (int i = 0; i < filas.tamanio(); i++) {
+        String[] partes = filas.dato(i).split(",");
+        for (int j = 0; j < 4; j++) {
+            datos[i][j] = (j < partes.length) ? partes[j] : "";
+        }
+    }
+
+    JTable tabla = new JTable(datos, columnas) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    tabla.setFont(new Font("Consolas", Font.PLAIN, 14));
+    tabla.setRowHeight(30);
+    tabla.setShowGrid(false);
+    tabla.setGridColor(new Color(230, 230, 230));
+    tabla.setBackground(new Color(245, 245, 245));
+    tabla.setSelectionBackground(new Color(200, 230, 255));
+    tabla.setSelectionForeground(Color.BLACK);
+
+    // Encabezado
+    JTableHeader header = tabla.getTableHeader();
+    header.setFont(new Font("Consolas", Font.BOLD, 15));
+    header.setBackground(new Color(56, 136, 214));
+    header.setForeground(Color.WHITE);
+
+    // Ancho de columnas
+    tabla.getColumnModel().getColumn(0).setPreferredWidth(170); // Fecha (más ancho)
+    tabla.getColumnModel().getColumn(1).setPreferredWidth(120); // Jugador
+    tabla.getColumnModel().getColumn(2).setPreferredWidth(80);  // Puntaje
+    tabla.getColumnModel().getColumn(3).setPreferredWidth(80);  // Ronda
+
+    // Centrado de columnas
+    DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+    centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+    for (int i = 0; i < tabla.getColumnCount(); i++) {
+        tabla.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+    }
+
+    JScrollPane scrollPane = new JScrollPane(tabla);
+    scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+    scrollPane.setPreferredSize(new Dimension(520, 400));
+
+    JPanel panel = new JPanel(new BorderLayout());
+    panel.setBackground(new Color(240, 240, 240));
+    panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+    JLabel titulo = new JLabel("Clasificación");
+    titulo.setFont(new Font("Consolas", Font.BOLD, 40));
+    titulo.setHorizontalAlignment(SwingConstants.CENTER);
+    titulo.setForeground(new Color(20, 89, 156));
+
+    panel.add(titulo, BorderLayout.NORTH);
+    panel.add(scrollPane, BorderLayout.CENTER);
+
+    JOptionPane.showMessageDialog(ventana, panel, "Tabla de Clasificación", JOptionPane.PLAIN_MESSAGE);
+}
+
 
     private void comenzarPartida() {
         nombre = JOptionPane.showInputDialog("Ingrese su nombre:");
@@ -76,24 +183,25 @@ public class InterfazMenuGUI {
     }
 
     private void jugarRondas() {
-    if (ronda >= 3 || perdio) {
-        JOptionPane.showMessageDialog(ventana, perdio ? "Perdiste la partida" : "¡Ganaste las 3 rondas!");
-        return;
-    }
-
-    InterfazRondaGUI rondaGUI = new InterfazRondaGUI(mano, grafoSinergia, mazo, () -> {
-        mano.calcularPuntajeTotal();
-        if (mano.calcularPuntajeTotal().comparar(new NumeroGrande("150")) < 1) {
-            perdio = true;
-        } else {
-            ronda++;
-            mano = new Mano(mazo.repartir(10));
+        if (ronda >= 3 || perdio) {
+            JOptionPane.showMessageDialog(ventana, perdio ? "Perdiste la partida" : "¡Ganaste las 3 rondas!");
+            ManejoArchivo.guardarClasificacion(nombre, mano.calcularPuntajeTotal(), ronda);
+            return;
         }
-        jugarRondas(); // Llamar la siguiente ronda cuando se cierra la actual
-    });
-    rondaGUI.mostrar();
-}
 
+        InterfazRondaGUI rondaGUI = new InterfazRondaGUI(mano, grafoSinergia, mazo, () -> {
+            mano.calcularPuntajeTotal();
+            if (mano.calcularPuntajeTotal().comparar(new NumeroGrande("150")) < 1) {
+                perdio = true;
+            } else {
+                ronda++;
+                mano = new Mano(mazo.repartir(10));
+            }
+            jugarRondas(); // Llamar la siguiente ronda cuando se cierra la actual
+        });
+
+        rondaGUI.mostrar();
+    }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new InterfazMenuGUI());

@@ -11,8 +11,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
+import org.ayed.tda.lista.Lista;
 
 public class ManejoArchivo {
 
@@ -74,13 +73,13 @@ public class ManejoArchivo {
      *
      * @return La tabla de clasificaciones.
      */
-    public static List<String> mostrarClasificacion() {
-        List<String> clasificacion = new ArrayList<>();
+    public static Lista<String> mostrarClasificacion() {
+        Lista<String> clasificacion = new Lista<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader("clasificacion.csv"))) {
             String linea;
             while ((linea = br.readLine()) != null) {
-                clasificacion.add(linea);
+                clasificacion.agregar(linea);
                 System.out.println(linea);
             }
 
