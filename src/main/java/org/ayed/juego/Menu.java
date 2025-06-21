@@ -1,5 +1,6 @@
 package org.ayed.juego;
 
+import java.util.Random;
 import java.util.Scanner;
 import org.ayed.juego.ManejoArchivo;
 import org.ayed.juego.Trampa;
@@ -56,7 +57,8 @@ public class Menu {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("Clasificación"); // mostrarClasificacion();
+                    System.out.println("Clasificación"); 
+                    ManejoArchivo.mostrarClasificacion();
                     break;
 
                 case 2:
@@ -76,7 +78,7 @@ public class Menu {
                 case 0:
                     System.out.println("Saliendo del juego.");
                     scanner.close();
-                    guardarClasificacion(nombre, puntajeObtenido, ronda);
+                    ManejoArchivo.guardarClasificacion(nombre, puntajeObtenido, ronda);
                     break;
 
                 default:
@@ -187,10 +189,14 @@ public class Menu {
                     break;
 
                 case 7:
+<<<<<<< Updated upstream
                     MedidorEspacial.iniciarMedicion();
                     long tiempoInicioFB = System.nanoTime();
 
                     Carta[] cartasFuerzaBruta = Trampa.mejorManoFuerzaBruta(mano.cartasEnMano(), grafoSinergia, mazo);
+=======
+                    Carta[] cartasFuerzaBruta = Trampa.fuerzaBrutaConSinergia(mano.cartasEnMano(), grafoSinergia, mazo);
+>>>>>>> Stashed changes
                     mano.setterCartasTrampa(cartasFuerzaBruta);
                     mano.mostrarCartasJugando();
 
@@ -202,22 +208,47 @@ public class Menu {
                     break;
 
                 case 8:
+<<<<<<< Updated upstream
                     MedidorEspacial.iniciarMedicion();
                     long tiempoInicioGen = System.nanoTime();
 
                     Mano manoTrampa = Trampa.algoritmoGenerativo(3);
+=======
+                   /*  Mano manoTrampa = Trampa.algoritmoGenerativo(3);
+>>>>>>> Stashed changes
                     mazo.actualizarConTrampa(manoTrampa.cartasEnMano(), mano.cartasEnMano());
                     manoTrampa.setterPuntajeTotal(new NumeroGrande("0"));
                     mano = manoTrampa;
                     System.out.println("Cartas en mano con trampa de algoritmo generativo:");
                     mano.mostrarCartasMano();
                     mazo.mostrarCartas();
+<<<<<<< Updated upstream
 
                     long tiempoFinGen = System.nanoTime();
                     MedidorEspacial.finalizarMedicion("Algoritmo Generativo");
 
                     double tiempoMsGen = (tiempoFinGen - tiempoInicioGen) / 1_000_000.0;
                     MedidorTiempo.registrar("Algoritmo Generativo", tiempoMsGen);
+=======
+                    grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
+                    break; */
+                    Mazo mazoTrampa = new Mazo();
+                    Mano manoTrampa = new Mano(mazoTrampa.repartir(10));
+
+                    manoTrampa.setterCartasTrampa(
+                        Trampa.seleccionarCartasAleatorias(manoTrampa.cartasEnMano(), 5, new Random())
+                    );
+                    manoTrampa.setterPuntajeTotal(new NumeroGrande("0"));
+
+                    // Reemplazar referencias principales
+                    this.mazo = mazoTrampa;
+                    this.grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
+                    this.mano = manoTrampa;
+
+                    System.out.println("Cartas en mano con trampa generativa");
+                    mano.mostrarCartasMano();
+                    mazo.mostrarCartas();
+>>>>>>> Stashed changes
                     break;
 
                 default:
