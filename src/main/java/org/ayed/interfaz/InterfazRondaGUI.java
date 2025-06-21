@@ -1,8 +1,13 @@
-package org.ayed.juego;
+package org.ayed.interfaz;
 
 import javax.swing.*;
 import java.awt.*;
 
+import org.ayed.juego.Carta;
+import org.ayed.juego.Joker;
+import org.ayed.juego.Mano;
+import org.ayed.juego.Mazo;
+import org.ayed.juego.Trampa;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
 import java.awt.event.MouseAdapter;
@@ -31,13 +36,13 @@ public class InterfazRondaGUI {
         ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         // Fondo personalizado
-        ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/org/ayed/juego/fondo.png"));
+        ImageIcon fondoIcon = new ImageIcon(getClass().getResource("/org/ayed/interfaz/fondo.png"));
         FondoPanel fondo = new FondoPanel(fondoIcon.getImage(), 0.8f);
         fondo.setLayout(new BorderLayout());
         ventana.setContentPane(fondo);
 
         //Icono
-        ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro.png"));
+        ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/interfaz/balatro.png"));
         ventana.setIconImage(iconoVentana.getImage());
 
         // Panel central

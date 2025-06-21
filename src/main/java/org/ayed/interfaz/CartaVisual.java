@@ -1,6 +1,9 @@
-package org.ayed.juego;
+package org.ayed.interfaz;
 
 import javax.swing.*;
+
+import org.ayed.juego.Carta;
+
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;

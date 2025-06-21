@@ -1,4 +1,4 @@
-package org.ayed.juego;
+package org.ayed.interfaz;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -7,6 +7,10 @@ import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import org.ayed.juego.ManejoArchivo;
+import org.ayed.juego.Mano;
+import org.ayed.juego.Mazo;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
@@ -31,12 +35,12 @@ public class InterfazMenuGUI {
         ventana.setLayout(new BorderLayout());
 
         // 1. Imagenes
-        ImageIcon icono = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro2.png"));
+        ImageIcon icono = new ImageIcon(getClass().getResource("/org/ayed/interfaz/balatro2.png"));
         JLabel labelImagen = new JLabel(icono);
         labelImagen.setHorizontalAlignment(JLabel.CENTER);
         ventana.add(labelImagen, BorderLayout.NORTH);
 
-        ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro.png"));
+        ImageIcon iconoVentana = new ImageIcon(getClass().getResource("/org/ayed/interfaz/balatro.png"));
         ventana.setIconImage(iconoVentana.getImage());
 
         // 2. Botones en el centro

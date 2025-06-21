@@ -1,6 +1,9 @@
-package org.ayed.juego;
+package org.ayed.interfaz;
 
 import javax.swing.*;
+
+import org.ayed.juego.Joker;
+
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -17,7 +20,7 @@ public class JokerVisual extends JPanel {
         this.activo = estaActivo;
         this.hover = false;
         this.onClick = onClick;
-        this.icono = new ImageIcon(getClass().getResource("/org/ayed/juego/balatro.png"));
+        this.icono = new ImageIcon(getClass().getResource("/org/ayed/interfaz/balatro.png"));
 
         setPreferredSize(new Dimension(100, 140));
         setOpaque(false); // Para dibujar sombra y fondo
