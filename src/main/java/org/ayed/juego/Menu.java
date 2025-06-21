@@ -43,6 +43,7 @@ public class Menu {
      */
     public void menuMain() {
         int opcion;
+        boolean guardo = false;
         do {
             System.out.println("\n--- MENÚ BALATRO ---");
             System.out.println("1. Mostrar la tabla de clasificación.");
@@ -51,7 +52,7 @@ public class Menu {
             System.out.print("Elija una opción: ");
             opcion = scanner.nextInt();
             scanner.nextLine(); // Consumir salto de línea pendiente
-
+    
             switch (opcion) {
                 case 1:
                     System.out.println("Clasificación"); 
@@ -70,12 +71,16 @@ public class Menu {
                     else{
                         System.out.println("\nHa ganado el juego");
                     }
+
+                    if((guardo == false & perdio == true) || (guardo == false & ronda >3)){
+                        ManejoArchivo.guardarClasificacion(nombre, puntajeObtenido, ronda);
+                        guardo = true;
+                    }
                     break;
 
                 case 0:
                     System.out.println("Saliendo del juego.");
                     scanner.close();
-                    ManejoArchivo.guardarClasificacion(nombre, puntajeObtenido, ronda);
                     break;
 
                 default:
@@ -177,21 +182,12 @@ public class Menu {
                     break;
 
                 case 7:
-                    Carta[] cartasFuerzaBruta = Trampa.mejorManoFuerzaBruta(mano.cartasEnMano(), grafoSinergia, mazo);
+                    Carta[] cartasFuerzaBruta = Trampa.fuerzaBrutaConSinergia(mano.cartasEnMano(), grafoSinergia, mazo);
                     mano.setterCartasTrampa(cartasFuerzaBruta);
                     mano.mostrarCartasJugando();
                     break;
 
                 case 8:
-                   /*  Mano manoTrampa = Trampa.algoritmoGenerativo(3);
-                    mazo.actualizarConTrampa(manoTrampa.cartasEnMano(), mano.cartasEnMano());
-                    manoTrampa.setterPuntajeTotal(new NumeroGrande("0"));
-                    mano = manoTrampa;
-                    System.out.println("Cartas en mano con trampa de algo generativo");
-                    mano.mostrarCartasMano();
-                    mazo.mostrarCartas();
-                    grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
-                    break; */
                     Mazo mazoTrampa = new Mazo();
                     Mano manoTrampa = new Mano(mazoTrampa.repartir(10));
 
