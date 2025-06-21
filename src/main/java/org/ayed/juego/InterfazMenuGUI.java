@@ -189,15 +189,20 @@ private void mostrarClasificacion() {
             return;
         }
 
-        InterfazRondaGUI rondaGUI = new InterfazRondaGUI(mano, grafoSinergia, mazo, () -> {
-            mano.calcularPuntajeTotal();
-            if (mano.calcularPuntajeTotal().comparar(new NumeroGrande("150")) < 1) {
+        InterfazRondaGUI rondaGUI = new InterfazRondaGUI(mano, grafoSinergia, mazo, ronda, () -> {
+            NumeroGrande puntajeFinal = mano.calcularPuntajeTotal();
+
+            // Calcular objetivo para esta ronda: 100 + 50 * ronda
+            NumeroGrande objetivo = new NumeroGrande("100").sumar(new NumeroGrande(String.valueOf(ronda * 50)));
+
+            if (puntajeFinal.comparar(objetivo) < 0) {
                 perdio = true;
             } else {
                 ronda++;
                 mano = new Mano(mazo.repartir(10));
             }
-            jugarRondas(); // Llamar la siguiente ronda cuando se cierra la actual
+
+            jugarRondas(); // siguiente ronda o fin del juego
         });
 
         rondaGUI.mostrar();

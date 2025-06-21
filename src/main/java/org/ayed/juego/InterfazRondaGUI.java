@@ -3,28 +3,27 @@ package org.ayed.juego;
 import javax.swing.*;
 import java.awt.*;
 
+import org.ayed.tda.numeroGrande.NumeroGrande;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 public class InterfazRondaGUI {
     private JFrame ventana;
-    private JPanel panelCartas;
-    private JPanel panelJugando;
-    private JPanel panelJokers;
-    private JLabel labelPuntaje;
-    private JLabel labelObjetivo;
+    private JPanel panelCartas, panelJugando, panelJokers;
+    private JLabel labelPuntaje,labelObjetivo;
 
     private Mano mano;
     private int[][] grafoSinergia;
     private Mazo mazo;
     private Runnable onFinishCallback;
+    private int rondaActual;   
 
-    private static final String PUNTAJE_OBJETIVO = "150";
-
-    public InterfazRondaGUI(Mano mano, int[][] grafoSinergia, Mazo mazo, Runnable onFinishCallback) {
+    public InterfazRondaGUI(Mano mano, int[][] grafoSinergia, Mazo mazo, int rondaActual, Runnable onFinishCallback) {
         this.mano = mano;
         this.grafoSinergia = grafoSinergia;
         this.mazo = mazo;
+        this.rondaActual = rondaActual;
         this.onFinishCallback = onFinishCallback; // Callback para avisar al menú cuando se termine la ronda
 
         ventana = new JFrame("Ronda de Juego");
@@ -92,7 +91,7 @@ public class InterfazRondaGUI {
         labelPuntaje.setHorizontalAlignment(SwingConstants.CENTER);
         labelPuntaje.setForeground(Color.WHITE);
 
-        labelObjetivo = new JLabel("Objetivo: " + PUNTAJE_OBJETIVO);
+        labelObjetivo = new JLabel("Objetivo: " + calcularObjetivo().toString());
         labelObjetivo.setFont(new Font("Consolas", Font.BOLD, 30));
         labelObjetivo.setHorizontalAlignment(SwingConstants.CENTER);
         labelObjetivo.setForeground(Color.WHITE);
@@ -106,6 +105,12 @@ public class InterfazRondaGUI {
         fondo.add(centro, BorderLayout.CENTER);
         fondo.add(botones, BorderLayout.SOUTH);
     }
+    
+    private NumeroGrande calcularObjetivo() {
+        NumeroGrande base = new NumeroGrande("100");
+        NumeroGrande incremento = new NumeroGrande(String.valueOf(rondaActual * 50));
+        return base.sumar(incremento);
+    }
 
     public static class FondoPanel extends JPanel {
         private Image imagen;
@@ -113,7 +118,7 @@ public class InterfazRondaGUI {
 
         public FondoPanel(Image imagen, float opacidad) {
             this.imagen = imagen;
-            this.opacidad = opacidad; // Opacidad completa por defecto
+            this.opacidad = opacidad;
         }
 
         @Override
@@ -189,20 +194,22 @@ public class InterfazRondaGUI {
         // Mostrar jokers con estilo y clickeables
         for (int i = 0; i < 10; i++) {
             Joker j = mano.obtenerJokerDisponible(i);
-            boolean activo = mano.jokerEnUso(j.nombre());
-            JokerVisual visual = new JokerVisual(j, activo, () -> {
-                try {
-                    if (mano.jokerEnUso(j.nombre())) {
-                        mano.noUsarJoker(new String[] { j.nombre() }, 1);
-                    } else {
-                        mano.usarJoker(new String[] { j.nombre() }, 1);
+            if (j != null) {
+                boolean activo = mano.jokerEnUso(j.nombre());
+                JokerVisual visual = new JokerVisual(j, activo, () -> {
+                    try {
+                        if (mano.jokerEnUso(j.nombre())) {
+                            mano.noUsarJoker(new String[] { j.nombre() }, 1);
+                        } else {
+                            mano.usarJoker(new String[] { j.nombre() }, 1);
+                        }
+                        actualizarVista();
+                    } catch (Exception ex) {
+                        JOptionPane.showMessageDialog(ventana, "Error: " + ex.getMessage());
                     }
-                    actualizarVista();
-                } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(ventana, "Error: " + ex.getMessage());
-                }
-            });
-            panelJokers.add(visual);
+                });
+                panelJokers.add(visual);
+            }
         }
         
         labelPuntaje.setText("Puntaje: " + mano.calcularPuntajeTotal());
@@ -245,7 +252,35 @@ public class InterfazRondaGUI {
     }
 
     private void jugarMano() {
-        JOptionPane.showMessageDialog(ventana, "Puntaje final: " + mano.calcularPuntajeTotal());
+        NumeroGrande puntajeFinal = mano.calcularPuntajeTotal();
+
+        StringBuilder resumen = new StringBuilder();
+        resumen.append("🃏 Cartas Jugadas:\n");
+        for (int i = 0; i < mano.cantCartasJugando(); i++) {
+            Carta c = mano.obtenerCartaJugando(i);
+            resumen.append("• ").append(c.numero()).append(c.palo()).append(" (P: ").append(c.puntaje()).append(")\n");
+        }
+
+        resumen.append("\n↔ Sinergías:\n");
+        for (int i = 0; i < mano.cantCartasJugando(); i++) {
+            Carta a = mano.obtenerCartaJugando(i);
+            for (int j = i + 1; j < mano.cantCartasJugando(); j++) {
+                Carta b = mano.obtenerCartaJugando(j);
+                int idA = mazo.buscarCarta(a);
+                int idB = mazo.buscarCarta(b);
+                int sinergia = grafoSinergia[idA][idB];
+                resumen.append("- ")
+                        .append(a.numero()).append(a.palo()).append(" ↔ ")
+                        .append(b.numero()).append(b.palo())
+                        .append(" = ").append(sinergia).append("\n");
+            }
+        }
+
+        resumen.append("\n🏆 Puntaje Total: ").append(puntajeFinal);
+
+        JOptionPane.showMessageDialog(ventana, resumen.toString(), "Resumen de la Ronda",
+                JOptionPane.INFORMATION_MESSAGE);
+
         ventana.dispose();
         if (onFinishCallback != null) {
             onFinishCallback.run(); // avisar al Menu
