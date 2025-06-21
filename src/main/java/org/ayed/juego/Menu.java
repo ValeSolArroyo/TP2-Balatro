@@ -75,7 +75,7 @@ public class Menu {
                 case 0:
                     System.out.println("Saliendo del juego.");
                     scanner.close();
-                    ManejoArchivo.guardarClasificacion(nombre, puntajeObtenido, ronda);
+                    ManejoArchivo.guardarClasificacion(nombre, puntajeObtenido, ronda, perdio);
                     break;
 
                 default:

@@ -25,7 +25,7 @@ public class ManejoArchivo {
      * @param puntajeFinal   	Puntaje total obtenido.
      * @param rondaAlcanzada 	Ronda que alcanzó el jugador, de 1 a 3.
      */
-    public static void guardarClasificacion(String nombreJugador, NumeroGrande puntajeFinal, int rondaAlcanzada) {
+    public static void guardarClasificacion(String nombreJugador, NumeroGrande puntajeFinal, int rondaAlcanzada, boolean perdio) {
         LocalDateTime ahora = LocalDateTime.now();
         String fechaHora = ahora.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
 
@@ -38,9 +38,15 @@ public class ManejoArchivo {
             puntajeInt = 0; // fallback o manejo de error
         }
 
-        String resultado = (rondaAlcanzada > 3) ? "Ganó" : "Perdió";
+        String resultado;
+        if (perdio == false) {
+            resultado = "Ganó";
+        } else {
+            resultado = "Perdió";
+        }
         String fila = fechaHora + "," + nombreJugador + "," + puntajeInt + "," + rondaAlcanzada + "," + resultado;
-
+        System.out.println("Ronda alcanzada: " + rondaAlcanzada);
+        System.out.println("Resultado final: " + resultado);
 
         try (FileWriter fw = new FileWriter("clasificacion.csv", true);
             BufferedWriter bw = new BufferedWriter(fw);

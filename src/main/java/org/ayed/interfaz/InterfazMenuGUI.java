@@ -27,6 +27,7 @@ public class InterfazMenuGUI {
     private Mazo mazo;
     private Mano mano;
     private int[][] grafoSinergia;
+    private NumeroGrande puntajeFinal;
 
     public InterfazMenuGUI() {
         ventana = new JFrame("Balatro - Menú Principal");
@@ -99,19 +100,19 @@ public class InterfazMenuGUI {
     }
 
 private void mostrarClasificacion() {
-    Lista<String> filas = ManejoArchivo.mostrarClasificacion();
+    Lista<String[]> filas = ManejoArchivo.mostrarClasificacion();
 
     if (filas.vacio()) {
         JOptionPane.showMessageDialog(ventana, "No hay datos para mostrar todavía.");
         return;
     }
 
-    String[] columnas = { "Fecha", "Jugador", "Puntaje", "Ronda" };
-    String[][] datos = new String[filas.tamanio()][4];
+    String[] columnas = { "Fecha", "Jugador", "Puntaje", "Ronda", "Resultado" };
+    String[][] datos = new String[filas.tamanio()][5];
 
     for (int i = 0; i < filas.tamanio(); i++) {
-        String[] partes = filas.dato(i).split(",");
-        for (int j = 0; j < 4; j++) {
+        String[] partes = filas.dato(i);
+        for (int j = 0; j < 5; j++) {
             datos[i][j] = (j < partes.length) ? partes[j] : "";
         }
     }
@@ -142,6 +143,7 @@ private void mostrarClasificacion() {
     tabla.getColumnModel().getColumn(1).setPreferredWidth(120); // Jugador
     tabla.getColumnModel().getColumn(2).setPreferredWidth(80);  // Puntaje
     tabla.getColumnModel().getColumn(3).setPreferredWidth(80);  // Ronda
+    tabla.getColumnModel().getColumn(4).setPreferredWidth(100); // Resultado
 
     // Centrado de columnas
     DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
@@ -180,23 +182,28 @@ private void mostrarClasificacion() {
         mazo = new Mazo();
         grafoSinergia = mazo.sinergiaEntreCartas(numeroAleatorio);
         mano = new Mano(mazo.repartir(10));
-        ronda = 0;
+        ronda = 1;
         perdio = false;
 
         jugarRondas();
     }
 
     private void jugarRondas() {
-        if (ronda >= 3 || perdio) {
+        if (ronda > 3 || perdio) {
             JOptionPane.showMessageDialog(ventana, perdio ? "Perdiste la partida" : "¡Ganaste las 3 rondas!");
-            ManejoArchivo.guardarClasificacion(nombre, mano.calcularPuntajeTotal(), ronda);
+            System.out.println("Ronda: " + ronda);
+            System.out.println("mano puntaje:" + mano.calcularPuntajeTotal());
+            System.out.println("Puntaje final de la ronda: " + puntajeFinal);
+            if (ronda > 3) {
+                ronda = ronda - 1; // Ajustar ronda para guardar correctamente
+                
+            }
+            ManejoArchivo.guardarClasificacion(nombre, puntajeFinal, ronda, perdio);
             return;
         }
 
         InterfazRondaGUI rondaGUI = new InterfazRondaGUI(mano, grafoSinergia, mazo, ronda, () -> {
-            NumeroGrande puntajeFinal = mano.calcularPuntajeTotal();
-
-            // Calcular objetivo para esta ronda: 100 + 50 * ronda
+            puntajeFinal = mano.calcularPuntajeTotal();
             NumeroGrande objetivo = new NumeroGrande("100").sumar(new NumeroGrande(String.valueOf(ronda * 50)));
 
             if (puntajeFinal.comparar(objetivo) < 0) {
