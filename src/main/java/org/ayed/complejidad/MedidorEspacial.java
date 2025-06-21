@@ -7,7 +7,6 @@ public class MedidorEspacial {
 
     /**
      * Marca el inicio de la medición de memoria.
-     * Se recomienda llamar justo antes de ejecutar la trampa.
      */
     public static void iniciarMedicion() {
         System.gc(); // Forzar recolección de basura para mayor precisión
@@ -15,10 +14,9 @@ public class MedidorEspacial {
     }
 
     /**
-     * Marca el final de la medición de memoria y registra el resultado
-     * en el archivo de complejidad.
+     * Marca el final de la medición de memoria y registra el resultado en el archivo de complejidad.
      *
-     * @param nombreAlgoritmo Nombre del algoritmo/trampa que se midió.
+     * @param nombreAlgoritmo 	Nombre de la trampa que se midió.
      */
     public static void finalizarMedicion(String nombreAlgoritmo) {
         System.gc();
