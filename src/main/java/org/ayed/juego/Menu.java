@@ -2,9 +2,15 @@ package org.ayed.juego;
 
 import java.util.Random;
 import java.util.Scanner;
+
+import org.ayed.complejidad.MedidorEspacial;
 import org.ayed.juego.ManejoArchivo;
 import org.ayed.juego.Trampa;
 import org.ayed.tda.numeroGrande.NumeroGrande;
+import org.ayed.complejidad.MedidorTiempo;
+import org.ayed.complejidad.MedidorEspacial;
+import org.ayed.complejidad.ArchivoComplejidad;
+
 
 import static org.ayed.juego.ManejoArchivo.guardarClasificacion;
 import static org.ayed.juego.ManejoArchivo.guardarResultadoRonda;
@@ -187,18 +193,37 @@ public class Menu {
                     return; // Termina el menú de mano para volver al menú principal
 
                 case 6:
+                    MedidorEspacial.iniciarMedicion();
+                    long tiempoInicioGreedy = System.nanoTime();
+
                     Carta[] cartasGreedy = Trampa.mejorManoGreedy(mano.cartasEnMano(), grafoSinergia, mazo);
                     mano.setterCartasTrampa(cartasGreedy);
                     mano.mostrarCartasJugando();
+                    long tiempoFinGreedy = System.nanoTime();
+                    MedidorEspacial.finalizarMedicion("Greedy");
+
+                    double tiempoMsGreedy = (tiempoFinGreedy - tiempoInicioGreedy) / 1_000_000.0;
+                    MedidorTiempo.registrar("Greedy", tiempoMsGreedy);
                     break;
 
                 case 7:
+                    MedidorEspacial.iniciarMedicion();
+                    long tiempoInicioFB = System.nanoTime();
+
                     Carta[] cartasFuerzaBruta = Trampa.mejorManoFuerzaBruta(mano.cartasEnMano(), grafoSinergia, mazo);
                     mano.setterCartasTrampa(cartasFuerzaBruta);
                     mano.mostrarCartasJugando();
+                    long tiempoFinFB = System.nanoTime();
+                    MedidorEspacial.finalizarMedicion("Fuerza Bruta");
+
+                    double tiempoMsFB = (tiempoFinFB - tiempoInicioFB) / 1_000_000.0;
+                    MedidorTiempo.registrar("Fuerza Bruta", tiempoMsFB);
                     break;
 
                 case 8:
+                    MedidorEspacial.iniciarMedicion();
+                    long tiempoInicioGen = System.nanoTime();
+
                     Mazo mazoTrampa = new Mazo();
                     Mano manoTrampa = new Mano(mazoTrampa.repartir(10));
 
@@ -215,6 +240,12 @@ public class Menu {
                     System.out.println("Cartas en mano con trampa generativa");
                     mano.mostrarCartasMano();
                     mazo.mostrarCartas();
+
+                    long tiempoFinGen = System.nanoTime();
+                    MedidorEspacial.finalizarMedicion("Algoritmo Generativo");
+
+                    double tiempoMsGen = (tiempoFinGen - tiempoInicioGen) / 1_000_000.0;
+                    MedidorTiempo.registrar("Algoritmo Generativo", tiempoMsGen);
                     break;
 
                 default:

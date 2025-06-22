@@ -191,12 +191,8 @@ private void mostrarClasificacion() {
     private void jugarRondas() {
         if (ronda > 3 || perdio) {
             JOptionPane.showMessageDialog(ventana, perdio ? "Perdiste la partida" : "¡Ganaste las 3 rondas!");
-            System.out.println("Ronda: " + ronda);
-            System.out.println("mano puntaje:" + mano.calcularPuntajeTotal());
-            System.out.println("Puntaje final de la ronda: " + puntajeFinal);
             if (ronda > 3) {
-                ronda = ronda - 1; // Ajustar ronda para guardar correctamente
-                
+                ronda = ronda - 1; // Ajustar ronda para guardar correctamente               
             }
             ManejoArchivo.guardarClasificacion(nombre, puntajeFinal, ronda, perdio);
             return;
@@ -204,6 +200,9 @@ private void mostrarClasificacion() {
 
         InterfazRondaGUI rondaGUI = new InterfazRondaGUI(mano, grafoSinergia, mazo, ronda, () -> {
             puntajeFinal = mano.calcularPuntajeTotal();
+
+            ManejoArchivo.guardarResultadoRonda(nombre, ronda, mano.puntajeCartas(), mano.puntajeJokers(), puntajeFinal);
+            
             NumeroGrande objetivo = new NumeroGrande("100").sumar(new NumeroGrande(String.valueOf(ronda * 50)));
 
             if (puntajeFinal.comparar(objetivo) < 0) {
