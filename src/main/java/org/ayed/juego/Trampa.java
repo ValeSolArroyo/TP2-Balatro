@@ -178,19 +178,12 @@ public class Trampa {
         NumeroGrande mejorPuntaje = new NumeroGrande("0");
         mejorMano.setterCartasTrampa(seleccionarCartasAleatorias(mejorMano.cartasEnMano(), 5, rnd));
         mejorPuntaje = mejorMano.calcularPuntajeTotal();
-        /* PRINTS DE PRUEBA
-        System.out.println("Mejor Mano puntaje: " + mejorPuntaje.toString());
-        mejorMano.mostrarCartasMano();
-        mejorMano.mostrarCartasJugando();*/
+
         for (int i = 0; i < cantidadManos - 1; i++) {
             Mano manoTemporal = new Mano(mazoTrampa.repartir(10));
             NumeroGrande puntajeTemporal = new NumeroGrande("0");
             manoTemporal.setterCartasTrampa(seleccionarCartasAleatorias(manoTemporal.cartasEnMano(), 5, rnd));
             puntajeTemporal = manoTemporal.calcularPuntajeTotal();
-            /* PRINTS DE PRUEBA
-            System.out.println("MOSTRAR vectores mano Aleatoria " +(i +1) + " puntaje:" + puntajeTemporal.toString());
-            manoTemporal.mostrarCartasMano();
-            manoTemporal.mostrarCartasJugando();*/
             // Verifica si es mejor que la mejor actual
             if (puntajeTemporal.comparar(mejorPuntaje) > 0) {
                 mejorMano = manoTemporal;

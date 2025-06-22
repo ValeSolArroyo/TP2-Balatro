@@ -16,6 +16,7 @@ public class Mano {
     private Joker[] jokersUsados;
     private int jokersJugando;
     private NumeroGrande puntajeTotal;
+    private int[][] SinergiaCartaJugando;
 
     /**
      * Constructor de Mano.
@@ -95,7 +96,7 @@ public class Mano {
      *
      * @return Puntaje total de cartas en juego.
      */
-    private NumeroGrande puntajeCartas() {
+    public NumeroGrande puntajeCartas() {
         int suma = 0;
         for (int i = 0; i < cantCartasJugando; i++) {
             suma += cartasJugando[i].puntaje();
@@ -210,17 +211,23 @@ public class Mano {
             inputValido = Joker.esValido(nombre);
             yaUsado = jokerEnUso(nombre);
 
+            boolean valido = true;
             if (jokersJugando == JOKERS_USADOS) {
-                throw new IllegalArgumentException("Podes tener como máximo 5 jokers en uso. Saca uno para agregar otro.");
+                System.out.println("Podes tener como máximo 5 jokers en uso. Saca uno para agregar otro.");
+                valido = false;
             } else if (!inputValido) {
-                throw new IllegalArgumentException("El nombre no es válido.");
+                System.out.println("El nombre no es válido.");
+                valido = false;
             } else if (yaUsado) {
-                throw new IllegalArgumentException("El joker ya está en uso.");
+                System.out.println("El joker ya está en uso.");
+                valido = false;
             }
 
-            Joker jokerPedido = buscarJoker(nombre);
-            jokersUsados[jokersJugando] = jokerPedido;
-            jokersJugando++;
+            if (valido == true){
+                Joker jokerPedido = buscarJoker(nombre);
+                jokersUsados[jokersJugando] = jokerPedido;
+                jokersJugando++;
+            }
         }
     }
 
@@ -277,9 +284,9 @@ public class Mano {
             inputValido = Joker.esValido(nombre);
 
             if (jokersJugando == 0) {
-                throw new IllegalArgumentException("No tenés ningún comodín en uso.");
+                System.out.println("No tenés ningún comodín en uso.");
             } else if (!inputValido) {
-                throw new IllegalArgumentException("El nombre no es válido.");
+                System.out.println("El nombre no es válido.");
             } else {
                 sacar(nombre);
             }
@@ -408,5 +415,20 @@ public class Mano {
         }
         return cartasJugando[posicion];
     }
+
+    public void mostrarSinergia(int numeroAleatorio) {
+        int[][] sinergias = new int[5][5];
+
+        // Armar matriz de sinergias e imprimirla
+        for (int i = 0; i < cantCartasJugando; i++) {
+            for (int j = i + 1; j < cantCartasJugando; j++) {
+                int valor = cartasJugando[i].sinergia(cartasJugando[j], numeroAleatorio);
+                sinergias[i][j] = valor;
+                sinergias[j][i] = valor; // simétrico
+                System.out.println("Sinergia: " + sinergias[i][j]);
+            }
+        }
+    }
+
 
 }

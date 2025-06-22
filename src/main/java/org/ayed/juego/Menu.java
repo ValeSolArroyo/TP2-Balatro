@@ -7,6 +7,7 @@ import org.ayed.juego.Trampa;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 
 import static org.ayed.juego.ManejoArchivo.guardarClasificacion;
+import static org.ayed.juego.ManejoArchivo.guardarResultadoRonda;
 
 public class Menu {
 
@@ -17,6 +18,7 @@ public class Menu {
     private String nombre;
     private int ronda;
     private NumeroGrande puntajeObtenido;
+    private NumeroGrande puntajeFinal;
     private NumeroGrande puntajeObjetivo;
     private boolean perdio;
     private final Scanner scanner;
@@ -33,6 +35,7 @@ public class Menu {
         this.nombre = null;
         this.ronda = 1;
         this.puntajeObtenido = new NumeroGrande();
+        this.puntajeFinal = new NumeroGrande();
         this.puntajeObjetivo = new NumeroGrande("84");
         this.perdio = false;
         this.scanner = new Scanner(System.in);
@@ -52,10 +55,10 @@ public class Menu {
             System.out.print("Elija una opción: ");
             opcion = scanner.nextInt();
             scanner.nextLine(); // Consumir salto de línea pendiente
-    
+
             switch (opcion) {
                 case 1:
-                    System.out.println("Clasificación"); 
+                    System.out.println("Clasificación");
                     ManejoArchivo.mostrarClasificacion();
                     break;
 
@@ -72,8 +75,8 @@ public class Menu {
                         System.out.println("\nHa ganado el juego");
                     }
 
-                    if((guardo == false & perdio == true) || (guardo == false & ronda >3)){
-                        ManejoArchivo.guardarClasificacion(nombre, puntajeObtenido, ronda, perdio);
+                    if((guardo == false & perdio == true) || (guardo == false & ronda > 3)){
+                        ManejoArchivo.guardarClasificacion(nombre, puntajeFinal, ronda, perdio);
                         guardo = true;
                     }
                     break;
@@ -139,7 +142,7 @@ public class Menu {
                     break;
 
                 case 3:
-                    System.out.println("Ingresa los nombres de los jokers a usar, separados por coma (ej: J1,J2): ");
+                    System.out.println("Ingresa los nombres de los jokers a usar, separados por coma (ej: Balloon,Bloodstone): ");
                     entrada = scanner.nextLine();
                     String[] jokersAUsar = entrada.split(",");
                     int cantidad = jokersAUsar.length;
@@ -147,7 +150,7 @@ public class Menu {
                     break;
 
                 case 4:
-                    System.out.println("Ingresa los nombres de los jokers a descartar, separados por coma (ej: J1,J2): ");
+                    System.out.println("Ingresa los nombres de los jokers a descartar, separados por coma (ej: Balloon,Bloodstone): ");
                     entrada = scanner.nextLine();
                     String[] jokersADescartar = entrada.split(",");
                     cantidad = jokersADescartar.length;
@@ -158,6 +161,10 @@ public class Menu {
                     mano.mostrarCartasJugando();
                     mano.mostrarJokersUsados();
                     puntajeObtenido = mano.calcularPuntajeTotal();
+                    puntajeFinal = puntajeFinal.sumar(puntajeObtenido);
+                    // Falta imprimir la sinergias entre cada una de las cartas.
+                    mano.mostrarSinergia(numeroAleatorio);
+                    System.out.println("El puntaje Final es: " + puntajeFinal);
                     mano.mostrarPuntajeTotal();
                     if (puntajeObtenido.comparar(puntajeObjetivo) >= 0){
                         NumeroGrande puntajeSumar = new NumeroGrande("50");
@@ -166,12 +173,16 @@ public class Menu {
                             puntajeObtenido = new NumeroGrande("0");
                             mano.setterPuntajeTotal(new NumeroGrande("0"));
                         }
+                        else{
+                            guardarResultadoRonda(nombre, ronda, mano.puntajeCartas(), mano.puntajeJokers(), puntajeFinal);
+                        }
                         ronda += 1;
                         Carta[] cartasNuevas = mazo.repartir(mano.cantCartasJugando());
                         removerCarta(cartasNuevas);
                     }
                     else{
                         perdio = true;
+                        guardarResultadoRonda(nombre, ronda, mano.puntajeCartas(), mano.puntajeJokers(), puntajeFinal);
                     }
                     return; // Termina el menú de mano para volver al menú principal
 
@@ -192,7 +203,7 @@ public class Menu {
                     Mano manoTrampa = new Mano(mazoTrampa.repartir(10));
 
                     manoTrampa.setterCartasTrampa(
-                        Trampa.seleccionarCartasAleatorias(manoTrampa.cartasEnMano(), 5, new Random())
+                            Trampa.seleccionarCartasAleatorias(manoTrampa.cartasEnMano(), 5, new Random())
                     );
                     manoTrampa.setterPuntajeTotal(new NumeroGrande("0"));
 
