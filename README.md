@@ -18,7 +18,7 @@
 
 1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1NRUE5VRpuGMA6NUn9Xsm6DdRm7qiaRsgAzdTbZvbqXU/edit?tab=t.0)
 2. [Video de demostración del programa](https://drive.google.com/file/d/1C4SlMLGFTByqceCDRutaugcEA0i9DpC6/view?usp=sharing)
-3. [UML](https://drive.google.com/drive/folders/1X47us3NJH4D4MWGrQklSA8d7GKUP2aml)
+3. [UML](https://drive.google.com/file/d/1dRUds3sxe3bxHftArlzUoGUDg7kVqgaC/view?usp=sharing)
 4. [Drive](https://drive.google.com/drive/folders/1uy9qhEIE5I_wSV0PfSLRxM-Ejf6OZkMV)
 
 ## Proyecto
