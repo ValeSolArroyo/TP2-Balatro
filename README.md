@@ -16,7 +16,7 @@
 
 ## Entregables:
 
-1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1NRUE5VRpuGMA6NUn9Xsm6DdRm7qiaRsgAzdTbZvbqXU/edit?tab=t.0)
+1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1NRUE5VRpuGMA6NUn9Xsm6DdRm7qiaRsgAzdTbZvbqXU/edit?usp=sharing)
 2. [Video de demostración del programa](https://www.enlaceaca.com/)
 
 ## Proyecto
@@ -42,7 +42,16 @@ mvn package
 mvn test
 ```
 
-## Aclaraciones para el corrector
+### Ejecucion
+```
+Main.java
+```
 
-Si necesitan aclarar o justificar alguna decisión de implementación,
-lo pueden hacer escribiendo en esta sección del README.
+## Librerias
+Para la interfaz se hizo uso de las siguientes librerias:
+- **Swing**
+- **Awt**
+
+
+## Aclaraciones para el corrector
+Se puede jugar una sola vez el juego por ejecucion. Una vez terminada la partida, se debe volver a correr el juego para jugar nuevamente.

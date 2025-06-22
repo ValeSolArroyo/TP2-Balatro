@@ -60,7 +60,7 @@ public class Menu {
             System.out.println("0. Salir");
             System.out.print("Elija una opción: ");
             opcion = scanner.nextInt();
-            scanner.nextLine(); // Consumir salto de línea pendiente
+            scanner.nextLine(); 
 
             switch (opcion) {
                 case 1:
@@ -126,7 +126,7 @@ public class Menu {
             mano.mostrarJokersUsados();
 
             opcion = scanner.nextInt();
-            scanner.nextLine(); // Consumir salto de línea pendiente
+            scanner.nextLine(); 
 
             switch (opcion) {
                 case 1:
@@ -168,8 +168,7 @@ public class Menu {
                     mano.mostrarJokersUsados();
                     puntajeObtenido = mano.calcularPuntajeTotal();
                     puntajeFinal = puntajeFinal.sumar(puntajeObtenido);
-                    // Falta imprimir la sinergias entre cada una de las cartas.
-                    mano.mostrarSinergia(numeroAleatorio);
+                    mano.mostrarSinergiaCartasJugando(numeroAleatorio);
                     System.out.println("El puntaje Final es: " + puntajeFinal);
                     mano.mostrarPuntajeTotal();
                     if (puntajeObtenido.comparar(puntajeObjetivo) >= 0){
@@ -254,11 +253,15 @@ public class Menu {
         } while (true);
     }
 
+     /**
+     *
+     * @param nuevasCartas[]     recibe un vector con las nuevas cartas repartidas
+     * elimina las cartas jugando e incorpora las nuevas cartas repartidas
+     */
     public void removerCarta(Carta[] nuevasCartas) {
         int cartasReemplazadas = 0;
-        for (int i = 0; i <= 9; i++) { // Recorre las cartas de las mano
+        for (int i = 0; i <= 9; i++) { 
             for (int j = 0; j < mano.cantCartasJugando(); j++) {
-                //System.out.println("j = " + j);
                 if (mano.obtenerCarta(i).mismaCarta(mano.obtenerCartaJugando(j))) {
                     mano.modificarCarta(nuevasCartas[cartasReemplazadas], i);
                     cartasReemplazadas++;

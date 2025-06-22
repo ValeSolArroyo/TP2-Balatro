@@ -38,7 +38,6 @@ public class Mazo {
         mezclarMazo();
     }
 
-    // BIBLIOGRAFIA: estas funciones fueron adaptadas de Internet
 
     /**
      * Mezcla las cartas del mazo usando un generador aleatorio.
@@ -74,7 +73,6 @@ public class Mazo {
         return min + (siguienteRandom() % (max - min + 1));
     }
 
-    // FIN BIBLIOGRAFIA
 
     /**
      * Imprime todas las cartas del mazo actual.

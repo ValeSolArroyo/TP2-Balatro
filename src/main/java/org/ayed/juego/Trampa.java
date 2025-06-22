@@ -78,6 +78,19 @@ public class Trampa {
         }
     }
 
+    /**
+     * Calcula el puntaje total de una mano de cartas, sumando el valor base de cada carta
+     * y la sinergia entre todos los pares de cartas según una matriz de sinergias.
+     *
+     * @param mano Arreglo de 10 cartas seleccionadas cuya puntuación se desea calcular.
+     * @param matriz10 Matriz de sinergias 10x10 entre las cartas
+     * @param referencia Arreglo de 52 cartas del mazo original, usado para mapear cada carta de la mano a su índice en la matriz de sinergias.
+     *
+     * @post 
+     * Devuelve un valor entero igual a la suma del puntaje base de cada carta en `mano` más
+     * la suma de las sinergias entre todos los pares únicos de cartas (sin repetir combinaciones).
+     */
+
     private static int puntajeMano(Carta[] mano, int[][] matriz10, Carta[] referencia) {
         int suma = 0;
 
@@ -98,6 +111,20 @@ public class Trampa {
         return suma;
     }
 
+    /**
+     *
+     * @param cartas Arreglo de cartas donde se quiere buscar.
+     * @param objetivo La carta a buscar.
+     * 
+     * @pre 
+     * - `cartas` no es null.
+     * - `objetivo` no es null.
+     *
+     * @post 
+     * Devuelve el índice de la primera carta en `cartas` que coincide con `objetivo`
+     * según `mismaCarta`, o -1 si no se encuentra.
+     */
+
     private static int buscarIndice(Carta[] cartas, Carta objetivo) {
         int i = 0;
         boolean encontrado = false;
@@ -112,7 +139,18 @@ public class Trampa {
         return encontrado ? i : -1;
     }
 
-    // Algoritmo Greedy
+    /**
+     * Selecciona las 5 mejores cartas de una mano de 10 usando un algoritmo Greedy,
+     * que elige primero la carta con mayor sinergia total, y luego agrega iterativamente
+     * la siguiente carta con mejor sinergia respecto a las ya seleccionadas.
+     *
+     * @param cartasMano Arreglo de 10 cartas disponibles para formar la mano.
+     * @param grafoSinergia Matriz de sinergias 52x52 entre todas las cartas del mazo.
+     * @param mazo Referencia al mazo original de donde provienen las cartas.
+     *
+     * @return arreglo de las 5 cartas seleccionadas 
+     */
+
     public static Carta[] mejorManoGreedy(Carta[] cartasMano, int[][] grafoSinergia, Mazo mazo) {
         int[][] matriz10 = Mazo.construirMatriz10(cartasMano, grafoSinergia, mazo);
         boolean[] usados = new boolean[10];
@@ -136,7 +174,7 @@ public class Trampa {
         seleccionadas[seleccionadasCount++] = cartasMano[mejorIndice];
         usados[mejorIndice] = true;
 
-        // 2. Elegir las 4 cartas restantes
+        // Elegir las 4 cartas restantes
         while (seleccionadasCount < 5) {
             int mejorSigIndice = -1;
             int mejorSinergia = -1;
@@ -163,7 +201,7 @@ public class Trampa {
         return seleccionadas;
     }
 
-// Algoritmo Generativo
+
     /**
      * Genera una cantidad dada de manos aleatorias y devuelve la mejor según puntaje total.
      *
@@ -214,8 +252,4 @@ public class Trampa {
         return seleccionadas;
     }
 
-    /*public static Carta[] fuerzaBrutaConSinergia(Carta[] cartasEnMano, int[][] grafoSinergia, Mazo mazo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'fuerzaBrutaConSinergia'");
-    } */
 }

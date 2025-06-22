@@ -409,6 +409,12 @@ public class Mano {
         this.puntajeTotal = puntajeTotal;
     }
 
+    /**
+     * Setea el PuntajeTotal.
+     *
+     * @param posicion  posicion donde esta la carta deseada en el vector cartasJugando
+     * @return carta  en la posicion indicada
+     */
     public Carta obtenerCartaJugando(int posicion) {
         if (posicion < 0 || posicion >= cantCartasJugando) {
             throw new IllegalArgumentException("Posición inválida en cartas jugando");
@@ -416,10 +422,14 @@ public class Mano {
         return cartasJugando[posicion];
     }
 
-    public void mostrarSinergia(int numeroAleatorio) {
+    /**
+     *
+     * @param numeroAleatorio  posicion donde esta la carta deseada en el vector cartasJugando
+     *  Arma la matriz de sinergias y la imprime
+     */
+    public void mostrarSinergiaCartasJugando(int numeroAleatorio) {
         int[][] sinergias = new int[5][5];
 
-        // Armar matriz de sinergias e imprimirla
         for (int i = 0; i < cantCartasJugando; i++) {
             for (int j = i + 1; j < cantCartasJugando; j++) {
                 int valor = cartasJugando[i].sinergia(cartasJugando[j], numeroAleatorio);

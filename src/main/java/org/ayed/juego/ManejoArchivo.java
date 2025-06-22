@@ -43,7 +43,7 @@ public class ManejoArchivo {
             resultado = "Gano";
             rondaAlcanzada = rondaAlcanzada - 1;
         }
-        else{ // C1: R1 y perdiste (R = 1). C2: R2 y perdiste (R = 2). C3: R3 y perdiste (R = 3)
+        else{ 
             resultado = "Perdio";
         }
         String fila = fechaHora + "," + nombreJugador + "," + puntajeInt + "," + rondaAlcanzada + "," + resultado;
