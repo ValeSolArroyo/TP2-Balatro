@@ -16,8 +16,10 @@
 
 ## Entregables:
 
-1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1NRUE5VRpuGMA6NUn9Xsm6DdRm7qiaRsgAzdTbZvbqXU/edit?usp=sharing)
-2. [Video de demostración del programa](https://www.enlaceaca.com/)
+1. [Informe de complejidad algorítmica](https://docs.google.com/document/d/1NRUE5VRpuGMA6NUn9Xsm6DdRm7qiaRsgAzdTbZvbqXU/edit?tab=t.0)
+2. [Video de demostración del programa](https://drive.google.com/drive/folders/1X47us3NJH4D4MWGrQklSA8d7GKUP2aml)
+3. [UML](https://drive.google.com/drive/folders/1X47us3NJH4D4MWGrQklSA8d7GKUP2aml)
+4. [Drive](https://drive.google.com/drive/folders/1uy9qhEIE5I_wSV0PfSLRxM-Ejf6OZkMV)
 
 ## Proyecto
 
@@ -54,4 +56,6 @@ Para la interfaz se hizo uso de las siguientes librerias:
 
 
 ## Aclaraciones para el corrector
-Se puede jugar una sola vez el juego por ejecucion. Una vez terminada la partida, se debe volver a correr el juego para jugar nuevamente.
+-Se puede jugar una sola vez el juego por ejecucion. Una vez terminada la partida, se debe volver a correr el juego para jugar nuevamente.
+
+-Al jugar con la interfaz grafica, para eliminar una carta seleccionada hay que hacer click en la carta que se encuentra con arriba con las 10 cartas
